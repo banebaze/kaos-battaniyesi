@@ -2,40 +2,35 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-  <!-- iOS & iPadOS PWA uyumluluk etiketleri -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Kaos Battaniyesi" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>Kaos Battaniyesi — KB02 | MoorlaBloom Studio</title>
-
+  <title>Kaos Battaniyesi — KB02.2 | MoorlaBloom Studio</title>
   <style>
-    /* ==========================================================================
-       TASARIM DEĞİŞKENLERİ (Sıcak El İşi & Yüksek Kontrast Paleti)
-       ========================================================================== */
     :root {
       --bg: #FAF7F2;
       --surface: #FFFFFF;
-      --surface-soft: #F4EFE6;
-      --text: #262320;
-      --text-muted: #6E665E;
-      --accent: #C85A32;
-      --accent-dark: #A64623;
-      --accent-soft: #FCEEE8;
-      --border: #E6DFD5;
-      --success: #2F7A52;
-      --success-soft: #E8F5EE;
-      --warning: #B56B15;
-      --warning-soft: #FDF3E3;
-      --danger: #B8332A;
-      --danger-soft: #FDECEB;
-      --radius-lg: 20px;
+      --surface-soft: #F3ECE3;
+      --border: #E8DFD5;
+      --text: #2D2621;
+      --text-muted: #70645B;
+      --accent: #C86D51;
+      --accent-dark: #A85339;
+      --accent-soft: #FCEEE9;
+      --sage: #4F7A65;
+      --sage-dark: #3B5F4D;
+      --sage-soft: #EAF3EE;
+      --amber: #B97B1D;
+      --amber-soft: #FDF5E4;
+      --danger: #B8423B;
+      --danger-soft: #FDECEC;
+      --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
-      --shadow-sm: 0 2px 8px rgba(38, 35, 32, 0.05);
-      --shadow-md: 0 6px 20px rgba(38, 35, 32, 0.08);
-      --nav-height: 70px;
+      --shadow-sm: 0 2px 8px rgba(45, 38, 33, 0.05);
+      --shadow-md: 0 6px 20px rgba(45, 38, 33, 0.08);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -48,31 +43,51 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 16px;
       line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
       overflow-x: hidden;
     }
 
+    body {
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     /* ==========================================================================
-       ÜST BAŞLIK & ANA KAPLAYICI
+       ÜST BAŞLIK (HEADER)
        ========================================================================== */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
     }
 
     .header-inner {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -82,197 +97,244 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 2px;
     }
 
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 600;
-      display: block;
     }
 
-    .pill-badge {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .help-pill-btn {
+    .autosave-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid #F0C9BA;
-      color: var(--accent-dark);
-      font-size: 0.84rem;
+      gap: 3px;
+      font-size: 0.69rem;
       font-weight: 800;
-      white-space: nowrap;
+      color: var(--sage-dark);
+      background: var(--sage-soft);
+      border: 1px solid #B7D2C6;
+      padding: 1px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(1px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
     }
 
-    .help-pill-btn:hover {
-      background: #F8DFD4;
+    .autosave-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .orgu-summary-bar {
+    .header-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .stitch-summary-pill {
+    .header-pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      color: var(--text);
       box-shadow: var(--shadow-sm);
     }
 
-    .app-main {
-      max-width: 560px;
+    .header-pill-btn.active {
+      background: var(--sage-soft);
+      border-color: #B7D2C6;
+      color: var(--sage-dark);
+    }
+
+    .header-pill-btn.help-btn {
+      background: var(--accent-soft);
+      border-color: #F0C6B8;
+      color: var(--accent-dark);
+    }
+
+    /* ==========================================================================
+       AKTİF PROJE ÇUBUĞU
+       ========================================================================== */
+    .project-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+    }
+
+    .project-bar-inner {
+      max-width: 600px;
       margin: 0 auto;
-      padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 28px) 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+      padding: 4px 6px 4px 2px;
+      border-radius: 10px;
+    }
+
+    .project-bar-left:active {
+      background: var(--surface-soft);
+    }
+
+    .project-bar-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .status-badge.active {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+    }
+
+    .status-badge.completed {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .project-bar-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .quick-new-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #F0C6B8;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ANA KAPLAYICI & SEKMELER
+       ========================================================================== */
+    .main-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeIn 0.18s ease-out;
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================================================
-       KARTLAR & GENEL BİLEŞENLER
-       ========================================================================== */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
 
     .card-title {
-      margin: 0 0 6px 0;
-      font-size: 1.05rem;
+      margin: 0 0 4px;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .card-desc {
-      margin: 0 0 14px 0;
-      font-size: 0.88rem;
+      margin: 0 0 12px;
+      font-size: 0.83rem;
       color: var(--text-muted);
     }
 
-    .alert-box {
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      border: 1px solid transparent;
-    }
-
-    .alert-warning {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border-color: #F0D3A8;
-    }
-
-    .alert-info {
-      background: var(--surface-soft);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
     /* ==========================================================================
-       DÜĞMELER (Tek El & Başparmak Dostu, Min 48px)
+       BUTONLAR & BİLDİRİM KUTULARI
        ========================================================================== */
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      outline: none;
-      transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 18px;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: var(--radius-md);
-      font-size: 0.96rem;
-      font-weight: 700;
-      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
     }
 
     .btn-block {
       width: 100%;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(200, 90, 50, 0.25);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-dark);
-    }
-
     .btn-huge {
-      min-height: 62px;
-      font-size: 1.12rem;
+      min-height: 58px;
+      font-size: 1.06rem;
       border-radius: 16px;
     }
 
-    .btn-success {
-      background: var(--success);
+    .btn-primary {
+      background: var(--accent);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(47, 122, 82, 0.24);
+      box-shadow: 0 4px 12px rgba(200, 109, 81, 0.28);
     }
 
-    .btn-secondary {
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(79, 122, 101, 0.25);
+    }
+
+    .btn-soft {
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
@@ -281,230 +343,444 @@
     .btn-ghost {
       background: transparent;
       color: var(--text-muted);
-      min-height: 44px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+      border: 1px solid var(--border);
     }
 
-    .btn-danger-outline {
+    .btn-danger-soft {
       background: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid #F3C4C0;
+      border: 1px solid #F4C7C5;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
+    .btn-mini {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
     }
 
-    .btn-row > * {
-      flex: 1;
+    .alert-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .alert-amber {
+      background: var(--amber-soft);
+      border: 1px solid #EED59F;
+      color: #7A4F0B;
+    }
+
+    .alert-sage {
+      background: var(--sage-soft);
+      border: 1px solid #B7D2C6;
+      color: var(--sage-dark);
     }
 
     /* ==========================================================================
-       SEKME 1: ÖRGÜ (AKTİF BLOK KARTI & UYGULAMA KARTI)
+       SEKME 1: ÖRGÜ EKRANI
        ========================================================================== */
-    .active-card {
-      padding: 0;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
-    .yarn-banner {
-      padding: 20px 18px;
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-pill.sage {
+      background: var(--sage-soft);
+      border-color: #B7D2C6;
+      color: var(--sage-dark);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    .yarn-banner-meta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      opacity: 0.88;
-    }
-
-    .yarn-banner-name {
-      font-size: 1.45rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      margin: 2px 0 0 0;
-      line-height: 1.2;
-    }
-
-    .yarn-hex-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(128, 128, 128, 0.22);
-      backdrop-filter: blur(4px);
-    }
-
-    .active-body {
-      padding: 18px;
-    }
-
-    .stitch-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .stitch-name-tr {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin: 0;
-      color: var(--text);
-    }
-
-    .stitch-name-en {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .row-counter-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .row-counter-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .row-counter-label {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .row-counter-value {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--text);
-      letter-spacing: -0.02em;
+      margin-bottom: 7px;
     }
 
     .progress-track {
       width: 100%;
       height: 10px;
-      background: #E4DDD2;
+      background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--sage), var(--accent));
       border-radius: 999px;
       transition: width 0.25s ease;
     }
 
-    .progress-fill.done {
-      background: var(--success);
+    .celebration-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-soft);
+      border: 1px solid #B7D2C6;
+      color: var(--sage-dark);
     }
 
-    /* Tek Bakış Uygulama Kartı */
-    .guide-box {
-      margin-top: 16px;
+    .celebration-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .celebration-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Aktif Blok Kartı */
+    .active-block-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: #FCFBF8;
+      border-radius: var(--radius-lg);
       overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
     }
 
-    .guide-toggle {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      background: var(--surface-soft);
-      color: var(--text);
+    .color-banner {
+      padding: 18px 16px;
+      color: #FFFFFF;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .color-banner.light-text {
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+
+    .color-banner.dark-text {
+      color: #2D2621;
+    }
+
+    .banner-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.92rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
       font-weight: 800;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(4px);
     }
 
-    .guide-content {
-      padding: 14px;
-      font-size: 0.92rem;
+    .color-banner.dark-text .banner-badge {
+      background: rgba(45, 38, 33, 0.12);
     }
 
-    .guide-content.collapsed {
-      display: none;
+    .banner-stitch-name {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
-    .golden-rule {
-      background: var(--accent-soft);
-      color: #8A391C;
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      font-size: 0.83rem;
+    .banner-color-name {
+      font-size: 0.9rem;
       font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .block-body {
+      padding: 16px;
+    }
+
+    .row-counter-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       margin-bottom: 12px;
     }
 
-    .guide-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+    .row-counter-main {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
 
-    .guide-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
+    .row-counter-sub {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-muted);
     }
 
-    .guide-chip.highlight {
-      background: var(--success-soft);
-      border-color: #B7DEC8;
-      color: var(--success);
+    .block-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
-    .guide-text {
-      margin: 0;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .setup-hero-summary {
+    .block-dot {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
+    }
+
+    .block-dot.done {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .block-dot.current {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Açılır Kapanır "Nasıl Örülür?" Kartı */
+    .howto-wrap {
+      margin-top: 14px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin: 14px 0 18px 0;
-      font-size: 0.94rem;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .howto-toggle {
+      width: 100%;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .howto-content {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .howto-wrap.open .howto-content {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .howto-turn {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .howto-row-box {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      line-height: 1.45;
+    }
+
+    .howto-row-box.active-row {
+      border-color: var(--accent);
+      background: #FFF9F6;
+      box-shadow: 0 0 0 2px rgba(200, 109, 81, 0.12);
+    }
+
+    .transition-note-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #EED59F;
+      color: #7A4F0B;
+      font-size: 0.8rem;
+    }
+
+    .transition-note-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Mini Battaniye Şeridi */
+    .mini-history-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 4px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mini-history-link {
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .mini-stripe-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .mini-stripe-seg {
+      height: 100%;
+      min-width: 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .mini-stripe-seg:last-child {
+      border-right: none;
+    }
+
+    .mini-history-empty {
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* ==========================================================================
-       SEKME 2: KURULUM (RENKLER, İLMEK, SIRA, TEKNİK HAVUZU)
+       SEKME 2: İP & TEKNİK
        ========================================================================== */
+    .status-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .input-text, .input-num, .textarea-code {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .input-text:focus, .input-num:focus, .textarea-code:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .textarea-code {
+      min-height: 92px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      resize: vertical;
+    }
+
+    .add-color-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .color-picker-input {
+      width: 46px;
+      height: 44px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
     .color-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     .color-item {
@@ -512,18 +788,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
+      background: var(--bg);
     }
 
-    .color-item.depleted {
+    .color-item.passive {
       opacity: 0.58;
-      background: var(--surface-soft);
     }
 
-    .color-left {
+    .color-item-left {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -531,185 +806,86 @@
     }
 
     .color-swatch {
-      width: 32px;
-      height: 32px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 2px solid rgba(0, 0, 0, 0.12);
+      border: 2px solid rgba(45, 38, 33, 0.14);
       flex-shrink: 0;
     }
 
     .color-name {
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.95rem;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .color-status-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: block;
     }
 
     .color-actions {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-
-    .btn-mini {
-      min-height: 38px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-mini.danger {
-      color: var(--danger);
-      background: var(--danger-soft);
-      border-color: #F3C4C0;
-    }
-
-    .add-color-form {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .input-color {
-      width: 52px;
-      min-height: 48px;
-      padding: 4px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .input-text, .textarea-code {
-      width: 100%;
-      min-height: 48px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .input-text:focus, .textarea-code:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
     }
 
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .preset-btn {
-      min-height: 54px;
-      padding: 10px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      color: var(--text);
+      padding: 10px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
       text-align: left;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 2px;
     }
 
     .preset-btn.selected {
       background: var(--accent-soft);
       border-color: var(--accent);
+      color: var(--accent-dark);
     }
 
-    .preset-title {
-      font-size: 0.88rem;
+    .preset-label {
+      font-size: 0.84rem;
       font-weight: 800;
     }
 
     .preset-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      font-size: 0.74rem;
       font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .stitch-calc-box {
-      background: var(--surface-soft);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+    .preset-btn.selected .preset-sub {
+      color: var(--accent-dark);
     }
 
-    .stepper-grid {
+    .inline-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .stepper-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stepper-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+    .field-label {
       display: block;
-    }
-
-    .stepper-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stepper-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 1.25rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--text);
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
-    .stepper-val {
-      font-size: 1.25rem;
-      font-weight: 900;
-      min-width: 28px;
-    }
-
-    /* Teknik Havuzu Toggle Listesi */
+    /* Teknik Listesi */
     .tech-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .tech-item {
@@ -717,39 +893,41 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
+      background: var(--bg);
     }
 
-    .tech-item.disabled {
+    .tech-item.disabled-tech {
       opacity: 0.55;
-      background: var(--surface-soft);
     }
 
-    .tech-info {
-      min-width: 0;
-    }
-
-    .tech-title {
+    .tech-name {
+      font-size: 0.9rem;
       font-weight: 800;
-      font-size: 0.94rem;
-      margin: 0 0 2px 0;
+      margin-bottom: 3px;
     }
 
-    .tech-sub {
-      font-size: 0.8rem;
+    .tech-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .tech-short {
+      font-size: 0.79rem;
       color: var(--text-muted);
-      margin: 0;
+      line-height: 1.38;
     }
 
-    /* Switch */
+    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 52px;
-      height: 30px;
+      width: 46px;
+      height: 26px;
       flex-shrink: 0;
       margin-top: 2px;
     }
@@ -763,93 +941,50 @@
     .slider {
       position: absolute;
       inset: 0;
-      background-color: #D4CCC0;
+      background: #D5C9BC;
       border-radius: 999px;
-      transition: 0.2s;
+      transition: background 0.2s ease;
       cursor: pointer;
     }
 
-    .slider:before {
+    .slider::before {
       content: "";
       position: absolute;
-      height: 24px;
-      width: 24px;
+      width: 20px;
+      height: 20px;
       left: 3px;
-      bottom: 3px;
-      background-color: #FFFFFF;
+      top: 3px;
+      background: #FFFFFF;
       border-radius: 50%;
-      transition: 0.2s;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .switch input:checked + .slider {
-      background-color: var(--accent);
+      background: var(--sage);
     }
 
-    .switch input:checked + .slider:before {
-      transform: translateX(22px);
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
     }
 
     /* ==========================================================================
-       SEKME 3: GEÇMİŞ, BATTANİYE ŞERİDİ & YEDEKLEME
+       SEKME 3: GEÇMİŞ & YEDEKLEME
        ========================================================================== */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--accent);
-      display: block;
-    }
-
-    .stat-lbl {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .blanket-preview {
+    .blanket-visual {
+      display: flex;
+      flex-direction: column-reverse;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface-soft);
-      display: flex;
-      flex-direction: column-reverse; /* İlk blok altta, battaniye yukarı büyür */
-      min-height: 64px;
+      min-height: 54px;
+      margin-bottom: 12px;
     }
 
     .blanket-stripe {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font-size: 0.75rem;
-      font-weight: 700;
       border-top: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .blanket-stripe.in-progress {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.14),
-        rgba(255, 255, 255, 0.14) 8px,
-        transparent 8px,
-        transparent 16px
-      );
     }
 
     .history-list {
@@ -861,96 +996,87 @@
     .history-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 11px;
       padding: 10px 12px;
-      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
 
-    .history-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .history-color-bar {
+      width: 14px;
+      align-self: stretch;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid rgba(45, 38, 33, 0.12);
+    }
+
+    .history-info {
+      flex: 1;
       min-width: 0;
     }
 
-    .history-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(0, 0, 0, 0.14);
-      flex-shrink: 0;
-    }
-
     .history-title {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
     }
 
     .history-sub {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
-    .history-rows {
-      font-size: 0.82rem;
+    .history-rows-pill {
+      font-size: 0.76rem;
       font-weight: 800;
-      background: var(--surface-soft);
       padding: 4px 9px;
       border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .textarea-code {
-      min-height: 82px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      resize: vertical;
-      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       ALT SABİT 3 SEKMELİ NAVİGASYON
+       ALT GEZİNME ÇUBUĞU
        ========================================================================== */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      z-index: 30;
+      bottom: 0;
+      z-index: 35;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
+      padding: 6px 10px calc(8px + var(--safe-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
-      height: var(--nav-height);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .nav-btn {
-      background: transparent;
-      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      min-height: 54px;
+      gap: 3px;
+      min-height: 48px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
     }
 
     .nav-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -959,28 +1085,180 @@
     }
 
     .nav-btn.active {
-      color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
     }
 
     /* ==========================================================================
-       TOAST BİLDİRİMİ & ÖZEL MODAL (alert/confirm YERİNE)
+       MODALLAR & TOAST
        ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(45, 38, 33, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4 Adımlı Görsel Rehber */
+    .guide-step {
+      display: flex;
+      gap: 12px;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+    }
+
+    .guide-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-step-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .guide-step-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .guide-step-text {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .ios-tip-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--sage-soft);
+      border: 1px solid #B7D2C6;
+      color: var(--sage-dark);
+      font-size: 0.79rem;
+      margin: 10px 0 14px;
+    }
+
+    /* Proje Listesi Modalı */
+    .project-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+
+    .project-list-item.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mid-color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mid-color-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
-      transform: translateX(-50%) translateY(20px);
-      background: #262320;
+      bottom: calc(86px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #2D2621;
       color: #FFFFFF;
-      padding: 12px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 90;
       max-width: 90vw;
       text-align: center;
     }
@@ -988,168 +1266,6 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(38, 35, 32, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      max-width: 380px;
-      width: 100%;
-      box-shadow: var(--shadow-md);
-    }
-
-    .modal-title {
-      margin: 0 0 8px 0;
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-
-    .modal-text {
-      margin: 0 0 18px 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       4 ADIMLI GÖRSEL KULLANIM REHBERİ MODALI
-       ========================================================================== */
-    .guide-modal-box {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      max-width: 460px;
-      width: 100%;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    .guide-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .guide-modal-title {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .modal-close-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .guide-modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .guide-step-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: #FCFBF8;
-    }
-
-    .guide-step-icon {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .guide-step-body {
-      min-width: 0;
-    }
-
-    .guide-step-title {
-      margin: 0 0 2px 0;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .guide-step-sub {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-bottom: 4px;
-    }
-
-    .guide-step-text {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .ios-pwa-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text);
-    }
-
-    .ios-pwa-box strong {
-      display: block;
-      font-size: 0.84rem;
-      margin-bottom: 2px;
-    }
-
-    .guide-modal-footer {
-      padding: 12px 18px 16px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
     }
   </style>
 </head>
@@ -1160,449 +1276,468 @@
     <div class="header-inner">
       <div>
         <h1 class="brand-title">Kaos Battaniyesi</h1>
-        <span class="brand-sub">MoorlaBloom Studio · KB02 Prototip</span>
+        <div class="brand-meta-row">
+          <span class="brand-sub">MoorlaBloom Studio · KB02.2</span>
+          <span id="autosaveBadge" class="autosave-badge" aria-live="polite">✓ Kaydedildi</span>
+        </div>
       </div>
-      <button type="button" class="help-pill-btn" id="openHelpBtn" aria-label="Nasıl Kullanılır rehberini aç">
-        <span>? Yardım</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="wakeLockBtn" class="header-pill-btn" aria-pressed="false" title="Örerken ekranı açık tut">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span>Ekran Açık</span>
+        </button>
+        <button type="button" id="openHelpBtn" class="header-pill-btn help-btn" aria-label="Kullanım rehberini aç">
+          <span>? Yardım</span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- AKTİF PROJE ÇUBUĞU -->
+  <div class="project-bar">
+    <div class="project-bar-inner">
+      <button type="button" class="project-bar-left" id="openProjectsBtn" aria-label="Projelerim listesini aç">
+        <span class="project-bar-name" id="activeProjectName">İlk Kaos Battaniyem</span>
+        <span class="status-badge active" id="activeProjectStatus">Devam Ediyor</span>
+        <svg class="project-bar-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </button>
+      <button type="button" class="quick-new-btn" id="quickNewProjectBtn" aria-label="Yeni proje başlat">
+        <span>+ Yeni</span>
+      </button>
+    </div>
+  </div>
+
   <!-- ANA İÇERİK -->
-  <main class="app-main">
+  <main class="main-wrap">
 
-    <!-- ====================================================================
-         SEKME 1: ÖRGÜ (GÜNLÜK KULLANIM)
-         ==================================================================== -->
-    <section id="tab-orgu" class="tab-panel active" aria-label="Örgü Ekranı">
-      <div id="orguContent"></div>
-    </section>
+    <!-- SEKME 1: ÖRGÜ -->
+    <section id="tab-orgu" class="tab-panel active" aria-label="Örgü Ekranı"></section>
 
-    <!-- ====================================================================
-         SEKME 2: KURULUM (RENKLER, GENİŞLİK, SIRA ARALIĞI, TEKNİK HAVUZU)
-         ==================================================================== -->
-    <section id="tab-kurulum" class="tab-panel" aria-label="Kurulum Ekranı">
+    <!-- SEKME 2: İP & TEKNİK -->
+    <section id="tab-kurulum" class="tab-panel" aria-label="İp ve Teknik Ekranı">
 
-      <!-- Renk Paleti -->
       <div class="card">
-        <h2 class="card-title">1. İp Renk Paleti</h2>
-        <p class="card-desc">Kural motoru üst üste aynı rengi çekmez. Yumak biterse geçmişi silmeden "Pasif" yapabilirsin.</p>
-        <div id="colorWarning" class="alert-box alert-warning" style="display:none;">
-          Çekiliş yapabilmek için en az 2 aktif renk gereklidir.
+        <h2 class="card-title">Proje Adı ve Durumu</h2>
+        <p class="card-desc">Birden fazla battaniyeyi kolayca ayırmak için projene bir ad ver.</p>
+        <input type="text" id="projectNameInput" class="input-text" maxlength="40" placeholder="Örn: Bebek Battaniyesi" />
+        <div class="status-toggle-row">
+          <span style="font-size:0.85rem;font-weight:700;color:var(--text-muted);">Proje Durumu:</span>
+          <button type="button" class="btn-mini" id="toggleProjectStatusBtn">Devam Ediyor</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Renk Paleti (İplerim)</h2>
+        <p class="card-desc">Çekiliş için en az 2 aktif renk gerekir. Biten yumağı silmeden <strong>Pasif</strong> yapabilirsin.</p>
+        <div class="add-color-row">
+          <input type="color" id="newColorHex" class="color-picker-input" value="#8C5A4B" aria-label="Renk seç" />
+          <input type="text" id="newColorName" class="input-text" maxlength="24" placeholder="Yeni ip adı (Örn: Tarçın)" />
+          <button type="button" id="addColorBtn" class="btn btn-primary" style="flex-shrink:0;">Ekle</button>
         </div>
         <div id="colorList" class="color-list"></div>
-        <div class="add-color-form">
-          <input type="color" id="newColorHex" class="input-color" value="#6B8E8E" aria-label="Renk seç" />
-          <input type="text" id="newColorName" class="input-text" placeholder="Yeni renk adı (ör. Petrol)" maxlength="28" />
-          <button type="button" class="btn btn-primary" id="addColorBtn" style="flex-shrink:0;">Ekle</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Genişlik (6n + 1 İlmek Tabanı)</h2>
+        <p class="card-desc">Seçtiğin genişlik 7 tekniğin tamamıyla tam uyumludur. Başlangıçta <strong>ilmek + 1</strong> zincir çekilir.</p>
+        <div id="widthPresets" class="preset-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Hedef Boy (Sıra) ve Blok Aralığı</h2>
+        <p class="card-desc">Battaniyen için toplam sıra hedefi ve her blokta çıkacak en az / en çok sıra sayısını belirle.</p>
+        <div id="lengthPresets" class="preset-grid"></div>
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="customTargetRows">Özel Hedef Sıra Sayısı</label>
+          <input type="number" id="customTargetRows" class="input-num" min="10" max="1000" step="5" />
         </div>
-      </div>
-
-      <!-- Genişlik ve 6n + 1 Hesaplayıcı -->
-      <div class="card">
-        <h2 class="card-title">2. Genişlik ve Başlangıç Zinciri (6n + 1)</h2>
-        <p class="card-desc">Tüm çekirdek tekniklerin kenar bozmadan oturması için ilmek sayısı otomatik 6n + 1 kuralına yuvarlanır.</p>
-        <div class="preset-grid" id="presetGrid"></div>
-        <label for="customStitchInput" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;color:var(--text-muted);">
-          Özel hedef ilmek sayısı gir:
-        </label>
-        <input type="number" id="customStitchInput" class="input-text" min="7" max="301" step="1" inputmode="numeric" />
-        <div class="stitch-calc-box" id="stitchCalcDisplay"></div>
-      </div>
-
-      <!-- Sıra Aralığı -->
-      <div class="card">
-        <h2 class="card-title">3. Blok Sıra Aralığı</h2>
-        <p class="card-desc">Her çekilişte üretilecek en az ve en çok sıra sayısını belirle.</p>
-        <div class="stepper-grid">
-          <div class="stepper-box">
-            <span class="stepper-label">En Az Sıra</span>
-            <div class="stepper-controls">
-              <button type="button" class="stepper-btn" id="minRowDec" aria-label="En az sırayı azalt">−</button>
-              <span class="stepper-val" id="minRowVal">2</span>
-              <button type="button" class="stepper-btn" id="minRowInc" aria-label="En az sırayı artır">+</button>
-            </div>
+        <div class="inline-2col">
+          <div>
+            <label class="field-label" for="minRowsInput">Blok En Az Sıra</label>
+            <input type="number" id="minRowsInput" class="input-num" min="1" max="15" />
           </div>
-          <div class="stepper-box">
-            <span class="stepper-label">En Çok Sıra</span>
-            <div class="stepper-controls">
-              <button type="button" class="stepper-btn" id="maxRowDec" aria-label="En çok sırayı azalt">−</button>
-              <span class="stepper-val" id="maxRowVal">5</span>
-              <button type="button" class="stepper-btn" id="maxRowInc" aria-label="En çok sırayı artır">+</button>
-            </div>
+          <div>
+            <label class="field-label" for="maxRowsInput">Blok En Çok Sıra</label>
+            <input type="number" id="maxRowsInput" class="input-num" min="1" max="20" />
           </div>
         </div>
       </div>
 
-      <!-- 7 Çekirdek Teknik Havuzu (Emniyet Supabı) -->
       <div class="card">
-        <h2 class="card-title">4. Çekirdek Tığ İşi Havuzu (Emniyet Supabı)</h2>
-        <p class="card-desc">Gerçek ipte kenarı çeken veya zorlayan bir teknik olursa tek dokunuşla kapatabilirsin (en az 2 teknik açık kalır).</p>
+        <h2 class="card-title">7 Çekirdek Tığ İşi Tekniği</h2>
+        <p class="card-desc">Gerçek ipte kenarı çeken veya örmek istemediğin tekniği kapatabilirsin (en az 2 teknik açık kalır).</p>
         <div id="techList" class="tech-list"></div>
       </div>
 
     </section>
 
-    <!-- ====================================================================
-         SEKME 3: GEÇMİŞ & VERİ GÜVENCESİ
-         ==================================================================== -->
-    <section id="tab-gecmis" class="tab-panel" aria-label="Geçmiş ve Yedekleme Ekranı">
-
-      <!-- Özet İstatistikler -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-num" id="statBlocks">0</span>
-          <span class="stat-lbl">Tamamlanan Blok</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num" id="statRows">0</span>
-          <span class="stat-lbl">Örülen Sıra</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num" id="statStitches">121</span>
-          <span class="stat-lbl">Aktif İlmek</span>
-        </div>
-      </div>
-
-      <!-- Büyüyen Battaniye Şeridi -->
+    <!-- SEKME 3: GEÇMİŞ -->
+    <section id="tab-gecmis" class="tab-panel" aria-label="Geçmiş ve Yedekleme">
       <div class="card">
         <h2 class="card-title">Büyüyen Battaniye Şeridi</h2>
-        <p class="card-desc">Tamamlanan bloklar alttan yukarıya doğru gerçek renk ve sıra oranıyla dizilir.</p>
-        <div id="blanketPreview" class="blanket-preview"></div>
-      </div>
-
-      <!-- Tamamlanan Bloklar Listesi -->
-      <div class="card">
-        <h2 class="card-title">Tamamlanan Bloklar</h2>
+        <p class="card-desc" id="historySummaryText">Tamamlanan bloklar aşağıdan yukarıya doğru dizilir.</p>
+        <div id="blanketVisual" class="blanket-visual"></div>
         <div id="historyList" class="history-list"></div>
       </div>
 
-      <!-- Veri Güvencesi (iOS Safari 7-Gün Koruması) -->
       <div class="card">
-        <h2 class="card-title">Veri Güvencesi (iOS Yedekleme)</h2>
-        <p class="card-desc">iPhone/iPad tarayıcı temizliğine karşı ilerlemeni tek dokunuşla metin kodu olarak saklayıp geri yükleyebilirsin.</p>
-        <button type="button" class="btn btn-secondary btn-block" id="copyBackupBtn">Yedek Kodunu Kopyala</button>
-        <textarea id="backupOutput" class="textarea-code" readonly placeholder="Yedek kodu burada görünür..." style="display:none;"></textarea>
-
-        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
-          <label for="restoreInput" style="display:block;font-size:0.86rem;font-weight:700;margin-bottom:4px;">Yedekten Geri Yükle</label>
-          <textarea id="restoreInput" class="textarea-code" placeholder="Daha önce kopyaladığın yedek kodunu buraya yapıştır..."></textarea>
-          <button type="button" class="btn btn-primary btn-block" id="restoreBackupBtn" style="margin-top:10px;">Yedek Kodunu Yükle</button>
+        <h2 class="card-title">Yedekleme ve Geri Yükleme</h2>
+        <p class="card-desc">Tüm projelerin cihazında saklanır. Safari verileri silinirse emeğini korumak için arada yedek kodunu kopyalayıp kendine mesaj atabilirsin.</p>
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <button type="button" id="copyBackupBtn" class="btn btn-sage" style="flex:1;">Yedek Kodu Kopyala</button>
+          <button type="button" id="restoreBackupBtn" class="btn btn-soft" style="flex:1;">Yedekten Geri Yükle</button>
         </div>
-
-        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
-          <button type="button" class="btn btn-danger-outline btn-block" id="resetAppBtn">Yeni Battaniye Başlat (Sıfırla)</button>
-        </div>
+        <textarea id="backupInput" class="textarea-code" placeholder="Geri yüklemek için yedek kodunu buraya yapıştır..."></textarea>
       </div>
-
     </section>
 
   </main>
 
-  <!-- ALT SABİT 3 SEKMELİ NAVİGASYON -->
-  <nav class="bottom-nav" aria-label="Ana Menü">
+  <!-- ALT GEZİNME -->
+  <nav class="bottom-nav" aria-label="Ana sekmeler">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="orgu">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/><path d="M17 3l4 4"/></svg>
         <span>Örgü</span>
       </button>
       <button type="button" class="nav-btn" data-tab="kurulum">
         <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10l2.1 2.1M3 12h3m12 0h3M4.9 19.1l2.1-2.1m10-10l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Kurulum</span>
+        <span>İp &amp; Teknik</span>
       </button>
       <button type="button" class="nav-btn" data-tab="gecmis">
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
         <span>Geçmiş</span>
       </button>
     </div>
   </nav>
 
-  <!-- TOAST BİLDİRİMİ -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- ÖZEL ONAY MODALI -->
-  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <h3 class="modal-title" id="modalTitle">Onay</h3>
-      <p class="modal-text" id="modalText"></p>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" id="modalCancelBtn">Vazgeç</button>
-        <button type="button" class="btn btn-danger-outline" id="modalConfirmBtn">Onayla</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4 ADIMLI GÖRSEL KULLANIM REHBERİ MODALI -->
+  <!-- MODAL: 4 ADIMLI GÖRSEL REHBER (? YARDIM) -->
   <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-    <div class="guide-modal-box">
-      <div class="guide-modal-header">
-        <h3 class="guide-modal-title" id="helpModalTitle">Nasıl Kullanılır?</h3>
-        <button type="button" class="modal-close-btn" id="closeHelpXBtn" aria-label="Rehberi kapat">×</button>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="helpModalTitle">Nasıl Kullanılır?</h3>
+        <button type="button" class="modal-close" id="closeHelpBtn" aria-label="Kapat">×</button>
       </div>
-      <div class="guide-modal-body">
 
-        <!-- Adım 1 -->
-        <div class="guide-step-card">
-          <div class="guide-step-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <circle cx="17" cy="28" r="11" fill="#C85A32" />
-              <path d="M9 24c4-3 12-3 16 0M8 29c5-2 13-2 18 1M12 20c2 5 2 11 0 16" stroke="#FCEEE8" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="31" cy="22" r="9" fill="#7D9B76" />
-              <path d="M24 19c4-2 10-2 14 0M24 24c4-1 10-1 14 1" stroke="#E8F5EE" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M14 12l24 24" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
-              <path d="M12 10c1-2 4-2 5 0" stroke="#A64623" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="guide-step-body">
-            <h4 class="guide-step-title">1. İplerini ve Genişliğini Seç</h4>
-            <span class="guide-step-sub">Kurulum sekmesi · Yalnızca başlarken 1 kez</span>
-            <p class="guide-step-text">Elindeki ip renklerini ekle ve battaniye genişliğini seç. Uygulama sana tek bir başlangıç zinciri sayısı verir; ilk sıranı o sayıyla kur.</p>
-          </div>
-        </div>
-
-        <!-- Adım 2 -->
-        <div class="guide-step-card">
-          <div class="guide-step-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <rect x="8" y="10" width="26" height="28" rx="6" fill="#FCEEE8" stroke="#C85A32" stroke-width="2.2"/>
-              <circle cx="16" cy="18" r="2.2" fill="#C85A32"/>
-              <circle cx="26" cy="18" r="2.2" fill="#C85A32"/>
-              <circle cx="21" cy="24" r="2.2" fill="#C85A32"/>
-              <circle cx="16" cy="30" r="2.2" fill="#C85A32"/>
-              <circle cx="26" cy="30" r="2.2" fill="#C85A32"/>
-              <path d="M38 11l1.5 3.5L43 16l-3.5 1.5L38 21l-1.5-3.5L33 16l3.5-1.5L38 11z" fill="#D9A441"/>
-              <path d="M39 27l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1 1-2.2z" fill="#7D9B76"/>
-            </svg>
-          </div>
-          <div class="guide-step-body">
-            <h4 class="guide-step-title">2. Sıradaki Bloğu Çek</h4>
-            <span class="guide-step-sub">Örgü sekmesi</span>
-            <p class="guide-step-text"><strong>Sıradaki Bloğu Çek</strong> düğmesine bas. Uygulama bir öncekiyle aynı olmayan yeni bir renk, örgü tekniği ve sıra sayısı verir.</p>
-          </div>
-        </div>
-
-        <!-- Adım 3 -->
-        <div class="guide-step-card">
-          <div class="guide-step-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <circle cx="24" cy="24" r="19" stroke="#F0C9BA" stroke-width="2" stroke-dasharray="4 3"/>
-              <rect x="10" y="12" width="28" height="24" rx="10" fill="#C85A32"/>
-              <path d="M18 24h6M21 21v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M28.5 21.5l2-1.5v8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="guide-step-body">
-            <h4 class="guide-step-title">3. Ördükçe Tek Dokunuşla İşaretle</h4>
-            <span class="guide-step-sub">Örgü sekmesi</span>
-            <p class="guide-step-text">Her sırayı bitirdiğinde büyük <strong>+1 Sıra Ördüm</strong> düğmesine dokun. Tekniği hatırlamazsan altındaki <strong>Nasıl Örülür?</strong> kartını açıp dönüş zincirine ve kısa özetine bakabilirsin.</p>
-          </div>
-        </div>
-
-        <!-- Adım 4 -->
-        <div class="guide-step-card">
-          <div class="guide-step-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <rect x="6" y="10" width="24" height="13" rx="6.5" fill="#7D9B76"/>
-              <circle cx="23.5" cy="16.5" r="4.5" fill="#FFFFFF"/>
-              <path d="M32 22l9 3.5v6.5c0 5.5-3.8 9.2-9 11-5.2-1.8-9-5.5-9-11v-6.5L32 22z" fill="#FCEEE8" stroke="#C85A32" stroke-width="2"/>
-              <path d="M28.5 32.5l2.5 2.5 4.5-5" stroke="#2F7A52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="guide-step-body">
-            <h4 class="guide-step-title">4. Biten İpi veya Zorlayan Tekniği Kapat</h4>
-            <span class="guide-step-sub">İstediğin zaman</span>
-            <p class="guide-step-text">Bir yumağın biterse rengi <strong>Pasif</strong> yap; bir teknik kenarı çekerse <strong>Kurulum</strong> sekmesinden o tekniği kapat. Arada <strong>Geçmiş</strong> sekmesinden <strong>Yedek Kodu Kopyala</strong>'ya basarak örgünü güvenceye al.</p>
-          </div>
-        </div>
-
-        <!-- iOS Ana Ekrana Ekle Kutusu -->
-        <div class="ios-pwa-box">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C85A32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true">
-            <path d="M12 3v12"/>
-            <path d="M8 7l4-4 4 4"/>
-            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+      <div class="guide-step">
+        <div class="guide-icon" style="background:#FCEEE9;color:#A85339;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M8 9c2.5 1.5 5.5 1.5 8 0M7 13c3 1.8 7 1.8 10 0M9 17c2 1 4 1 6 0"></path>
           </svg>
-          <div>
-            <strong>iPhone / iPad Ana Ekrana Ekle</strong>
-            <span>Safari'de alttaki Paylaş simgesine dokun → Ana Ekrana Ekle → Ekle.</span>
-          </div>
         </div>
-
+        <div>
+          <h4 class="guide-step-title">1. İplerini, Enini ve Hedef Boyunu Seç</h4>
+          <span class="guide-step-sub">İp &amp; Teknik sekmesi · Başlarken 1 kez</span>
+          <p class="guide-step-text">Renklerini ekle, genişlik (6n+1) ve hedef sıra sayını belirle. Uygulama sana tek bir başlangıç zinciri verir.</p>
+        </div>
       </div>
-      <div class="guide-modal-footer">
-        <button type="button" class="btn btn-primary btn-block" id="closeHelpStartBtn">Anladım, Başlayalım</button>
+
+      <div class="guide-step">
+        <div class="guide-icon" style="background:#EAF3EE;color:#3B5F4D;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+            <circle cx="9" cy="9" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="15" r="1.2" fill="currentColor"></circle>
+            <circle cx="15" cy="9" r="1.2" fill="currentColor"></circle>
+            <circle cx="9" cy="15" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <h4 class="guide-step-title">2. Adil Torbadan Bloğunu Çek</h4>
+          <span class="guide-step-sub">Örgü sekmesi</span>
+          <p class="guide-step-text"><strong>Sıradaki Bloğu Çek</strong> düğmesine bas. Aynı renk ve teknik üst üste gelmez; açık tüm teknikler sırayla çıkar.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-icon" style="background:#FDF5E4;color:#9A6310;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v8M8 12h8"></path>
+          </svg>
+        </div>
+        <div>
+          <h4 class="guide-step-title">3. Ördükçe +1 Sıra İşaretle</h4>
+          <span class="guide-step-sub">Örgü sekmesi · Tek elle kullanım</span>
+          <p class="guide-step-text">Her sırayı bitirince <strong>+1 Sıra Ördüm</strong>'e dokun. Unutursan altındaki <strong>Nasıl Örülür?</strong> kartından dönüş zincirine bak.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="guide-icon" style="background:#EEF2F7;color:#2F455C;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h4 class="guide-step-title">4. Otomatik Kayıt &amp; Çoklu Proje</h4>
+          <span class="guide-step-sub">İstediğin zaman · ✓ Kaydedildi</span>
+          <p class="guide-step-text">Her dokunuşun cihazına otomatik kaydedilir. Sıra ortasında ipin biterse <strong>İpim Bitti · Renk Değiştir</strong> kullan; üstteki <strong>+ Yeni</strong> ile mevcut projeni koruyarak yeni battaniye başlat.</p>
+        </div>
+      </div>
+
+      <div class="ios-tip-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;">
+          <path d="M12 3v12M8 7l4-4 4 4"></path>
+          <path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"></path>
+        </svg>
+        <div>
+          <strong>iPhone / iPad İpucu:</strong> Safari'de alttaki <strong>Paylaş</strong> simgesine dokunup <strong>Ana Ekrana Ekle</strong> dersen uygulama gibi tam ekran ve çevrimdışı çalışır.
+        </div>
+      </div>
+
+      <button type="button" id="gotItHelpBtn" class="btn btn-primary btn-block">Anladım, Başlayalım</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PROJELERİM -->
+  <div id="projectsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="projectsModalTitle">Projelerim</h3>
+        <button type="button" class="modal-close" id="closeProjectsBtn" aria-label="Kapat">×</button>
+      </div>
+      <div id="projectsListContainer"></div>
+      <button type="button" id="newProjectFromModalBtn" class="btn btn-primary btn-block" style="margin-top:10px;">+ Yeni Battaniye Projesi Başlat</button>
+    </div>
+  </div>
+
+  <!-- MODAL: İPİM BİTTİ · RENK DEĞİŞTİR -->
+  <div id="midColorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="midColorModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="midColorModalTitle">İpim Bitti · Renk Değiştir</h3>
+        <button type="button" class="modal-close" id="closeMidColorBtn" aria-label="Kapat">×</button>
+      </div>
+      <p class="card-desc" style="margin-bottom:10px;">Aynı teknik ve sıra sayacını bozmadan yeni renge geçebilirsin.</p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;margin-bottom:8px;cursor:pointer;">
+        <input type="checkbox" id="markOldColorPassive" checked style="width:18px;height:18px;accent-color:var(--accent);" />
+        <span>Biten rengi paletimde Pasif (Bitti) yap</span>
+      </label>
+      <div id="midColorGrid" class="mid-color-grid"></div>
+      <button type="button" id="pickRandomMidColorBtn" class="btn btn-sage btn-block">Rastgele Aktif Renk Seç</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GENEL ONAY / GİRİŞ -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmModalTitle">Onay</h3>
+        <button type="button" class="modal-close" id="closeConfirmBtn" aria-label="Kapat">×</button>
+      </div>
+      <p id="confirmModalText" class="card-desc"></p>
+      <input type="text" id="confirmModalInput" class="input-text" style="display:none;margin-bottom:14px;" maxlength="40" />
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-ghost" style="flex:1;">Vazgeç</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-primary" style="flex:1;">Onayla</button>
       </div>
     </div>
   </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       "use strict";
 
-      /* ======================================================================
-         SABİTLER: 7 ÇEKİRDEK TIĞ İŞİ TEKNİĞİ & VARSAYILAN VERİLER
-         ====================================================================== */
-      const STORAGE_KEY = "moorlabloom_kaos_kb02_v1";
-      const GUIDE_SEEN_KEY = "moorlabloom_kaos_kb02_guide_seen";
+      const STORAGE_KEY = "moorlabloom_kaos_battaniyesi_v2_2";
+      const HELP_SEEN_KEY = "moorlabloom_kaos_help_seen_v2";
 
-      const TECHNIQUES = [
-        {
-          id: "dc",
-          nameTr: "İkili Trabzan",
-          nameEn: "Double Crochet (DC)",
-          turning: "2 zn",
-          isTwoRow: false,
-          guide: "Her ilmeğe 1 ikili trabzan."
-        },
-        {
-          id: "hdc",
-          nameTr: "Yarım Trabzan",
-          nameEn: "Half Double Crochet (HDC)",
-          turning: "1 zn (sıkıysa 2 zn)",
-          isTwoRow: false,
-          guide: "Her ilmeğe 1 yarım trabzan."
-        },
-        {
-          id: "blo_hdc",
-          nameTr: "Arka Loptan Yarım Trabzan",
-          nameEn: "BLO HDC",
-          turning: "1 zn",
-          isTwoRow: false,
-          guide: "İlk ve son ilmek normal (2 kanat); aradakiler yalnızca arka kanattan 1 yarım trabzan."
-        },
-        {
-          id: "moss",
-          nameTr: "Yosun / Hasır Örgü",
-          nameEn: "Moss Stitch",
-          turning: "1 zn",
-          isTwoRow: true,
-          row1: "1.S: 1 si, [1 zn, 1 atla, 1 si] tekrarla.",
-          row2: "2.S: 1 si + ilk boşluğa 1 si, [1 zn, boşluğa 1 si] tekrarla, sona 1 si.",
-          note: "Yeni bloğa geçerken her si ve boşluğa 1 ilmek bat.",
-          guide: "1.S: 1 si, [1 zn, 1 atla, 1 si] tekrarla. 2.S: 1 si + ilk boşluğa 1 si, [1 zn, boşluğa 1 si] tekrarla, sona 1 si. (Yeni bloğa geçerken her si ve boşluğa 1 ilmek bat.)"
-        },
-        {
-          id: "lemon",
-          nameTr: "Limon Kabuğu",
-          nameEn: "Lemon Peel Stitch",
-          turning: "1.S: 1 zn / 2.S: 2 zn",
-          turningRow1: "1 zn",
-          turningRow2: "2 zn",
-          isTwoRow: true,
-          row1: "1.S: [1 si, 1 it] tekrarla + sona 1 si.",
-          row2: "2.S: [1 it, 1 si] tekrarla + sona 1 it.",
-          note: "Sık iğneye ikili trabzan, ikili trabzana sık iğne.",
-          guide: "1.S: [1 si, 1 it] tekrarla + sona 1 si. 2.S: [1 it, 1 si] tekrarla + sona 1 it. (Sık iğneye ikili trabzan, ikili trabzana sık iğne.)"
-        },
-        {
-          id: "suzette",
-          nameTr: "Suzette Örgü",
-          nameEn: "Suzette Stitch",
-          turning: "1 zn",
-          isTwoRow: false,
-          guide: "[Aynı ilmeğe 1 si + 1 it, 1 atla] tekrarla + sona 1 si."
-        },
-        {
-          id: "shell",
-          nameTr: "Deniz Kabuğu / Yelpaze",
-          nameEn: "Shell Stitch",
-          turning: "1.S: 1 zn / 2.S: 2 zn",
-          turningRow1: "1 zn",
-          turningRow2: "2 zn",
-          isTwoRow: true,
-          row1: "1.S: 1 si, [2 atla, aynı yere 5 it, 2 atla, 1 si] tekrarla.",
-          row2: "2.S: İlk ilmeğe 3 it, [2 atla, kabuk ortasına 1 si, 2 atla, si üstüne 5 it] tekrarla; son kabuk ortasına 1 si, 2 atla, sona 3 it.",
-          note: "Yeni bloğa geçerken görünen her ilmeğe sırasıyla bat.",
-          guide: "1.S: 1 si, [2 atla, aynı yere 5 it, 2 atla, 1 si] tekrarla. 2.S: İlk ilmeğe 3 it, [2 atla, kabuk ortasına 1 si, 2 atla, si üstüne 5 it] tekrarla; son kabuk ortasına 1 si, 2 atla, sona 3 it."
-        }
+      const DEFAULT_COLORS = [
+        { id: "c1", name: "Kiremit", hex: "#C86D51", active: true },
+        { id: "c2", name: "Adaçayı", hex: "#4F7A65", active: true },
+        { id: "c3", name: "Hardal", hex: "#D49A3A", active: true },
+        { id: "c4", name: "Krem", hex: "#EFE6D8", active: true },
+        { id: "c5", name: "Lacivert", hex: "#2F455C", active: true }
       ];
 
-      const PRESETS = [
-        { label: "Deneme / Swatch", stitches: 25 },
-        { label: "Bebek Battaniyesi", stitches: 97 },
-        { label: "Koltuk Şalı", stitches: 121 },
+      const WIDTH_PRESETS = [
+        { label: "Deneme (Swatch)", stitches: 25 },
+        { label: "Bebek", stitches: 97 },
+        { label: "Diz Örtüsü", stitches: 121 },
         { label: "Tek Kişilik", stitches: 145 },
         { label: "Çift Kişilik", stitches: 169 }
       ];
 
-      function createDefaultState() {
+      const LENGTH_PRESETS = [
+        { label: "Bebek", rows: 80 },
+        { label: "Diz Örtüsü", rows: 120 },
+        { label: "Tek Kişilik", rows: 160 },
+        { label: "Çift Kişilik", rows: 200 }
+      ];
+
+      const TECHNIQUES = [
+        {
+          id: "dc",
+          name: "İkili Trabzan (DC)",
+          multiple: "Her sayı",
+          turn: "2 zincir (ilmek sayılmaz)",
+          isTwoRow: false,
+          short: "Her ilmeğe 1 ikili trabzan.",
+          row1: "İlk ilmekten başlayarak sıra sonuna kadar her ilmeğe 1 ikili trabzan ör.",
+          row2: "",
+          transitionNote: "Üst kenar düzdür; sonraki bloğa ilk ilmekten doğrudan başlanabilir."
+        },
+        {
+          id: "hdc",
+          name: "Yarım Trabzan (HDC)",
+          multiple: "Her sayı",
+          turn: "1 zincir (sıkıysa 2 zn)",
+          isTwoRow: false,
+          short: "Her ilmeğe 1 yarım trabzan.",
+          row1: "İlk ilmekten başlayarak sıra sonuna kadar her ilmeğe 1 yarım trabzan ör.",
+          row2: "",
+          transitionNote: "Tok ve düz zemin verir; sonraki bloğa geçişte ilmek sayısı birebir korunur."
+        },
+        {
+          id: "blohdc",
+          name: "Arka Loptan Yarım Trabzan (BLO HDC)",
+          multiple: "Her sayı",
+          turn: "1 zincir (ilmek sayılmaz)",
+          isTwoRow: false,
+          short: "Uçlar 2 kanattan, aradakiler arka kanattan yarım trabzan.",
+          row1: "1. ilmeği normal (iki kanattan) ör → aradaki tüm ilmekleri yalnızca arka kanattan yarım trabzan ör → son ilmeği normal (iki kanattan) ör.",
+          row2: "",
+          transitionNote: "Yeni bloğa geçerken normal iki kanattan batarak devam edebilirsin."
+        },
+        {
+          id: "moss",
+          name: "Yosun / Hasır Örgü (Moss)",
+          multiple: "2n + 1",
+          turn: "1 zincir (ilmek sayılmaz)",
+          isTwoRow: true,
+          short: "1 sık iğne, 1 zincir, 1 atla; sonraki sırada boşluklara bat.",
+          row1: "1. Sıra: 1 sık iğne, sonuna kadar [1 zincir, 1 ilmek atla, 1 sık iğne] tekrarla.",
+          row2: "2. Sıra: 1. ilmeğe 1 sık iğne + ilk zincir boşluğuna 1 sık iğne → [1 zincir, sonraki boşluğa 1 sık iğne] tekrarla → son ilmeğe 1 sık iğne.",
+          transitionNote: "Önemli Geçiş: Yeni bloğun 1. sırasında hem her sık iğnenin tepesine hem de her 1 zincir boşluğuna 1 ilmek bat; böylece toplam ilmek sayın hiç eksilmez."
+        },
+        {
+          id: "lemon",
+          name: "Limon Kabuğu (Lemon Peel)",
+          multiple: "2n + 1",
+          turn: "1.S: 1 zn / 2.S: 2 zn",
+          isTwoRow: true,
+          short: "Sık iğne üstüne ikili trabzan, ikili trabzan üstüne sık iğne.",
+          row1: "1. Sıra (1 zn): [1 sık iğne, 1 ikili trabzan] tekrarla → son ilmeğe 1 sık iğne.",
+          row2: "2. Sıra (2 zn): [1 ikili trabzan, 1 sık iğne] tekrarla → son ilmeğe 1 ikili trabzan.",
+          transitionNote: "Üst kenar düzdür; yeni bloğa her ilmeğe sırasıyla batarak geçebilirsin."
+        },
+        {
+          id: "suzette",
+          name: "Suzette Örgü",
+          multiple: "2n + 1",
+          turn: "1 zincir (ilmek sayılmaz)",
+          isTwoRow: false,
+          short: "Aynı ilmeğe 1 sık iğne + 1 ikili trabzan, 1 atla; sona 1 sık iğne.",
+          row1: "[Aynı ilmeğe 1 sık iğne + 1 ikili trabzan, 1 ilmek atla] tekrarla → son ilmeğe 1 sık iğne.",
+          row2: "",
+          transitionNote: "Her sıra tek sık iğneyle biter; yeni bloğa doğrudan tüm ilmeklere batarak geç."
+        },
+        {
+          id: "shell",
+          name: "Deniz Kabuğu / Yelpaze (Shell)",
+          multiple: "6n + 1",
+          turn: "1.S: 1 zn / 2.S: 2 zn",
+          isTwoRow: true,
+          short: "5'li yelpaze kabuklar ve 2. sırada yarım kabukla kaydırma.",
+          row1: "1. Sıra (1 zn): 1 sık iğne → [2 atla, aynı ilmeğe 5 ikili trabzan, 2 atla, 1 sık iğne] tekrarla.",
+          row2: "2. Sıra (2 zn): 1. ilmeğe 3 ikili trabzan → [2 atla, kabuk ortasına (3. trabzan) 1 sık iğne, 2 atla, sık iğne üstüne 5 ikili trabzan] tekrarla → son kabuk ortasına 1 sık iğne, 2 atla, son ilmeğe 3 ikili trabzan.",
+          transitionNote: "Önemli Geçiş: Yelpaze üstü hafif dalgalı biter. Yeni bloğun 1. sırasında görünen her ilmeğe (kabuk tepeleri ve sık iğneler dahil) tek tek bat; 1–2 sırada kenar tamamen düzleşir."
+        }
+      ];
+
+      function createDefaultProject(name) {
         return {
-          stitches: 121, // 6*20 + 1
+          id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          name: name || "İlk Kaos Battaniyem",
+          status: "active",
+          stitches: 121,
+          targetRows: 120,
+          targetDismissed: false,
           minRows: 2,
           maxRows: 5,
-          colors: [
-            { id: "c1", name: "Krem", hex: "#F3EAD8", depleted: false },
-            { id: "c2", name: "Adaçayı", hex: "#8DA38E", depleted: false },
-            { id: "c3", name: "Kiremit", hex: "#C85A32", depleted: false },
-            { id: "c4", name: "Hardal", hex: "#D9A441", depleted: false },
-            { id: "c5", name: "Gece Mavisi", hex: "#2C3E50", depleted: false }
-          ],
+          colors: DEFAULT_COLORS.map(function (c) { return Object.assign({}, c); }),
           enabledTechs: TECHNIQUES.map(function (t) { return t.id; }),
-          activeBlock: null, // { blockNum, colorId, colorName, colorHex, techId, targetRows, currentRow }
-          history: [],       // Tamamlanan bloklar
-          guideOpen: true
+          stitchBag: [],
+          activeBlock: null,
+          history: [],
+          howtoOpen: true
         };
       }
 
-      let state = loadState();
-      let activeTab = "orgu";
-      let toastTimer = null;
-      let modalCallback = null;
-
-      /* ======================================================================
-         YEREL KAYIT (localStorage) & YARDIMCI FONKSİYONLAR
-         ====================================================================== */
-      function loadState() {
+      function loadAppState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.colors) || !Array.isArray(parsed.enabledTechs)) {
-            return createDefaultState();
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+              return parsed;
+            }
           }
-          return Object.assign(createDefaultState(), parsed);
-        } catch (err) {
-          return createDefaultState();
+        } catch (e) {
+          // Depolama okunamazsa varsayılanla başla
         }
+        const first = createDefaultProject("İlk Kaos Battaniyem");
+        return {
+          version: "KB02.2",
+          activeProjectId: first.id,
+          projects: [first]
+        };
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast("Cihaz depolama alanına yazılamadı.");
+      let appState = loadAppState();
+      let activeTab = "orgu";
+      let toastTimer = null;
+      let autosaveTimer = null;
+      let confirmCallback = null;
+      let wakeLockSentinel = null;
+      let wakeLockWanted = false;
+
+      function getActiveProject() {
+        let proj = appState.projects.find(function (p) { return p.id === appState.activeProjectId; });
+        if (!proj) {
+          proj = appState.projects[0];
+          appState.activeProjectId = proj.id;
         }
-      }
-
-      function snapToSixNPlusOne(val) {
-        const num = parseInt(val, 10);
-        if (isNaN(num) || num < 7) return 7;
-        const clamped = Math.min(301, Math.max(7, num));
-        const n = Math.max(1, Math.round((clamped - 1) / 6));
-        return n * 6 + 1;
-      }
-
-      function getContrastText(hex) {
-        const clean = (hex || "#FFFFFF").replace("#", "");
-        if (clean.length !== 6) return "#262320";
-        const r = parseInt(clean.substring(0, 2), 16);
-        const g = parseInt(clean.substring(2, 4), 16);
-        const b = parseInt(clean.substring(4, 6), 16);
-        // WCAG bağıl parlaklık hesabı
-        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        return yiq >= 150 ? "#262320" : "#FFFFFF";
+        return proj;
       }
 
       function getTechById(id) {
         return TECHNIQUES.find(function (t) { return t.id === id; }) || TECHNIQUES[0];
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      function getTotalCompletedRows(proj) {
+        const histRows = proj.history.reduce(function (sum, b) { return sum + (b.rows || 0); }, 0);
+        const curRows = proj.activeBlock ? (proj.activeBlock.doneRows || 0) : 0;
+        return histRows + curRows;
+      }
+
+      function triggerAutosaveBadge() {
+        const badge = document.getElementById("autosaveBadge");
+        if (!badge) return;
+        badge.classList.add("visible");
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(function () {
+          badge.classList.remove("visible");
+        }, 1800);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          triggerAutosaveBadge();
+        } catch (err) {
+          showToast("Cihaz depolama alanına yazılamadı.");
+        }
       }
 
       function showToast(msg) {
@@ -1615,655 +1750,947 @@
         }, 2600);
       }
 
-      function openConfirmModal(title, text, onConfirm) {
-        document.getElementById("modalTitle").textContent = title;
-        document.getElementById("modalText").textContent = text;
-        modalCallback = onConfirm;
-        document.getElementById("confirmModal").classList.add("open");
+      function isLightHex(hex) {
+        const clean = (hex || "#C86D51").replace("#", "");
+        if (clean.length !== 6) return false;
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.68;
       }
 
-      function closeConfirmModal() {
-        document.getElementById("confirmModal").classList.remove("open");
-        modalCallback = null;
+      function buildStripeBackground(colorsUsed, fallbackHex) {
+        if (Array.isArray(colorsUsed) && colorsUsed.length > 1) {
+          const step = 100 / colorsUsed.length;
+          const stops = colorsUsed.map(function (c, i) {
+            return c.hex + " " + (i * step).toFixed(1) + "%, " + c.hex + " " + ((i + 1) * step).toFixed(1) + "%";
+          });
+          return "linear-gradient(90deg, " + stops.join(", ") + ")";
+        }
+        return (colorsUsed && colorsUsed[0] ? colorsUsed[0].hex : fallbackHex) || "#C86D51";
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       /* ======================================================================
-         KURAL MOTORU: SIRADAKİ BLOĞU ÇEKME
+         ADİL TORBA ÇEKİMİ (FAIR DRAW ALGORITHM)
          ====================================================================== */
-      function drawNextBlock(isReroll) {
-        const activeColors = state.colors.filter(function (c) { return !c.depleted; });
+      function syncStitchBag(proj) {
+        const enabled = proj.enabledTechs;
+        proj.stitchBag = (proj.stitchBag || []).filter(function (id) {
+          return enabled.indexOf(id) !== -1;
+        });
+        if (proj.stitchBag.length === 0) {
+          proj.stitchBag = enabled.slice();
+        }
+      }
+
+      function drawNextBlock(archiveCurrent) {
+        const proj = getActiveProject();
+        const activeColors = proj.colors.filter(function (c) { return c.active; });
         if (activeColors.length < 2) {
           showToast("Çekiliş için en az 2 aktif renk gerekli.");
-          switchTab("kurulum");
+          return;
+        }
+        if (proj.enabledTechs.length < 2) {
+          showToast("Çekiliş için en az 2 teknik açık olmalı.");
           return;
         }
 
-        const enabledTechIds = state.enabledTechs.filter(function (id) {
-          return TECHNIQUES.some(function (t) { return t.id === id; });
-        });
-        if (enabledTechIds.length < 2) {
-          showToast("En az 2 tığ işi tekniği açık olmalıdır.");
-          switchTab("kurulum");
-          return;
+        let prevColorId = null;
+        let prevTechId = null;
+
+        if (archiveCurrent && proj.activeBlock) {
+          const ab = proj.activeBlock;
+          prevColorId = ab.colorId;
+          prevTechId = ab.techId;
+          proj.history.push({
+            blockNo: proj.history.length + 1,
+            colorId: ab.colorId,
+            colorName: ab.colorName,
+            colorHex: ab.colorHex,
+            colorsUsed: ab.colorsUsed || [{ id: ab.colorId, name: ab.colorName, hex: ab.colorHex }],
+            techId: ab.techId,
+            techName: getTechById(ab.techId).name,
+            rows: ab.doneRows > 0 ? ab.doneRows : ab.targetRows
+          });
+        } else if (proj.history.length > 0) {
+          const last = proj.history[proj.history.length - 1];
+          prevColorId = last.colorId;
+          prevTechId = last.techId;
         }
 
-        // Bir önceki bloğu bul (yeniden çekimde geçmişteki son blok baz alınır)
-        let prevBlock = null;
-        if (isReroll) {
-          prevBlock = state.history.length > 0 ? state.history[state.history.length - 1] : null;
-        } else {
-          prevBlock = state.activeBlock || (state.history.length > 0 ? state.history[state.history.length - 1] : null);
-        }
-
-        // Aynı renk üst üste gelmesin (yeniden çekimde mevcut adaydan da farklı seçmeye çalış)
-        let colorPool = activeColors.filter(function (c) {
-          if (prevBlock && c.id === prevBlock.colorId) return false;
-          if (isReroll && state.activeBlock && activeColors.length > 2 && c.id === state.activeBlock.colorId) return false;
-          return true;
-        });
+        // Renk seçimi (bir öncekiyle aynı olmasın)
+        let colorPool = activeColors.filter(function (c) { return c.id !== prevColorId; });
         if (colorPool.length === 0) colorPool = activeColors;
-
-        // Aynı teknik üst üste gelmesin
-        let techPool = enabledTechIds.filter(function (id) {
-          if (prevBlock && id === prevBlock.techId) return false;
-          if (isReroll && state.activeBlock && enabledTechIds.length > 2 && id === state.activeBlock.techId) return false;
-          return true;
-        });
-        if (techPool.length === 0) techPool = enabledTechIds;
-
         const pickedColor = colorPool[Math.floor(Math.random() * colorPool.length)];
+
+        // Teknik seçimi (Adil Torba + bir öncekiyle aynı olmasın)
+        syncStitchBag(proj);
+        let techPool = proj.stitchBag.filter(function (id) { return id !== prevTechId; });
+        if (techPool.length === 0) {
+          proj.stitchBag = proj.enabledTechs.slice();
+          techPool = proj.stitchBag.filter(function (id) { return id !== prevTechId; });
+          if (techPool.length === 0) techPool = proj.stitchBag.slice();
+        }
         const pickedTechId = techPool[Math.floor(Math.random() * techPool.length)];
-        const rowSpan = Math.max(0, state.maxRows - state.minRows);
-        const pickedRows = state.minRows + Math.floor(Math.random() * (rowSpan + 1));
+        const bagIdx = proj.stitchBag.indexOf(pickedTechId);
+        if (bagIdx !== -1) proj.stitchBag.splice(bagIdx, 1);
 
-        const nextBlockNum = state.history.length + 1;
+        // Sıra sayısı
+        const minR = Math.max(1, parseInt(proj.minRows, 10) || 2);
+        const maxR = Math.max(minR, parseInt(proj.maxRows, 10) || 5);
+        const pickedRows = minR + Math.floor(Math.random() * (maxR - minR + 1));
 
-        state.activeBlock = {
-          blockNum: nextBlockNum,
+        proj.activeBlock = {
+          blockNo: proj.history.length + 1,
           colorId: pickedColor.id,
           colorName: pickedColor.name,
           colorHex: pickedColor.hex,
+          colorsUsed: [{ id: pickedColor.id, name: pickedColor.name, hex: pickedColor.hex }],
           techId: pickedTechId,
           targetRows: pickedRows,
-          currentRow: 0
+          doneRows: 0
         };
 
         saveState();
         renderAll();
-        showToast(isReroll ? "Blok yeniden çekildi." : "Blok #" + nextBlockNum + " çekildi!");
-      }
-
-      function completeAndDrawNext() {
-        if (!state.activeBlock) return;
-        state.history.push({
-          blockNum: state.activeBlock.blockNum,
-          colorId: state.activeBlock.colorId,
-          colorName: state.activeBlock.colorName,
-          colorHex: state.activeBlock.colorHex,
-          techId: state.activeBlock.techId,
-          rows: state.activeBlock.targetRows
-        });
-        state.activeBlock = null;
-        drawNextBlock(false);
       }
 
       /* ======================================================================
-         EKRAN ÇİZİMİ: SEKME 1 (ÖRGÜ)
+         EKRAN ÇİZİMİ: ÜST PROJE ÇUBUĞU & SEKMELER
          ====================================================================== */
-      function renderOrguTab() {
-        const container = document.getElementById("orguContent");
-        const activeColorsCount = state.colors.filter(function (c) { return !c.depleted; }).length;
-        const startChains = state.stitches + 1;
-        const summaryPillHtml =
-          '<div class="orgu-summary-bar">' +
-            '<span class="stitch-summary-pill">' + state.stitches + ' ilmek · ' + startChains + ' zincir</span>' +
-          '</div>';
+      function renderProjectBar() {
+        const proj = getActiveProject();
+        document.getElementById("activeProjectName").textContent = proj.name;
+        const badge = document.getElementById("activeProjectStatus");
+        if (proj.status === "completed") {
+          badge.textContent = "Tamamlandı";
+          badge.className = "status-badge completed";
+        } else {
+          badge.textContent = "Devam Ediyor";
+          badge.className = "status-badge active";
+        }
+      }
 
-        if (!state.activeBlock) {
-          container.innerHTML =
-            summaryPillHtml +
-            '<div class="card">' +
-              '<h2 class="card-title">Yeni Kaos Battaniyesine Hazırsın</h2>' +
-              '<p class="card-desc">Tüm çekirdek teknikler 6n + 1 ortak ilmek tabanında hizalandı. Başlangıç temel sıranı ördükten sonra ilk bloğunu çekebilirsin.</p>' +
-              '<div class="setup-hero-summary">' +
-                'Başlangıç: ' + startChains + ' zincir çek → 2. zincirden ' + state.stitches + ' Yarım Trabzan ör.' +
+      function buildMiniHistoryHtml(proj) {
+        if (proj.history.length === 0) {
+          return (
+            '<button type="button" class="mini-history-card" id="miniHistoryBtn" aria-label="Geçmiş sekmesine git">' +
+              '<div class="mini-history-empty">' +
+                '<span>Henüz tamamlanan blok yok</span>' +
+                '<span class="mini-history-link">Geçmiş →</span>' +
               '</div>' +
-              (activeColorsCount < 2
-                ? '<div class="alert-box alert-warning">Başlamak için Kurulum sekmesinden en az 2 aktif renk seçmelisin.</div>'
-                : '') +
-              '<button type="button" class="btn btn-primary btn-huge btn-block" id="drawFirstBtn" ' + (activeColorsCount < 2 ? 'disabled' : '') + '>' +
-                'İlk Bloğu Çek' +
-              '</button>' +
-              '<button type="button" class="btn btn-ghost btn-block" id="goSetupBtn" style="margin-top:8px;">Renkleri ve Genişliği Düzenle</button>' +
-            '</div>';
+            '</button>'
+          );
+        }
+        const totalHistRows = proj.history.reduce(function (s, b) { return s + (b.rows || 0); }, 0);
+        const segsHtml = proj.history.map(function (b) {
+          const flexGrow = Math.max(1, b.rows || 1);
+          const bg = buildStripeBackground(b.colorsUsed, b.colorHex);
+          return '<span class="mini-stripe-seg" style="flex:' + flexGrow + ';background:' + bg + ';"></span>';
+        }).join("");
 
-          document.getElementById("drawFirstBtn").addEventListener("click", function () {
-            drawNextBlock(false);
-          });
-          document.getElementById("goSetupBtn").addEventListener("click", function () {
-            switchTab("kurulum");
-          });
+        return (
+          '<button type="button" class="mini-history-card" id="miniHistoryBtn" aria-label="Battaniye geçmişini aç">' +
+            '<div class="mini-history-top">' +
+              '<span>Mini Battaniye Şeridi</span>' +
+              '<span class="mini-history-link">' + proj.history.length + ' blok · ' + totalHistRows + ' sıra · Tümü →</span>' +
+            '</div>' +
+            '<div class="mini-stripe-bar">' + segsHtml + '</div>' +
+          '</button>'
+        );
+      }
+
+      function renderOrguTab() {
+        const proj = getActiveProject();
+        const container = document.getElementById("tab-orgu");
+        const activeColorsCount = proj.colors.filter(function (c) { return c.active; }).length;
+
+        syncStitchBag(proj);
+        const totalEnabled = proj.enabledTechs.length;
+        const usedInTour = Math.max(0, totalEnabled - proj.stitchBag.length);
+        const totalRows = getTotalCompletedRows(proj);
+        const targetRows = Math.max(10, parseInt(proj.targetRows, 10) || 120);
+        const pct = Math.min(100, Math.round((totalRows / targetRows) * 100));
+
+        let html =
+          '<div class="meta-strip">' +
+            '<span class="meta-pill">' + proj.stitches + ' ilmek · ' + (proj.stitches + 1) + ' zincir · 6n+1</span>' +
+            '<span class="meta-pill sage">Adil Tur: ' + usedInTour + '/' + totalEnabled + ' teknik</span>' +
+          '</div>' +
+          '<div class="progress-card">' +
+            '<div class="progress-top">' +
+              '<span>Hedef Boy İlerlemesi</span>' +
+              '<span>' + totalRows + ' / ' + targetRows + ' sıra (%' + pct + ')</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>';
+
+        if (totalRows >= targetRows && proj.status !== "completed" && !proj.targetDismissed) {
+          html +=
+            '<div class="celebration-box">' +
+              '<p class="celebration-title">Harika! Hedeflediğin ' + targetRows + ' sıraya ulaştın.</p>' +
+              '<div class="celebration-actions">' +
+                '<button type="button" class="btn btn-sage" id="markProjCompleteBtn" style="flex:1;min-height:40px;font-size:0.84rem;">Tamamlandı İşaretle</button>' +
+                '<button type="button" class="btn btn-soft" id="keepKnittingBtn" style="flex:1;min-height:40px;font-size:0.84rem;">Örmeye Devam Et</button>' +
+              '</div>' +
+            '</div>';
+        }
+        html += '</div>';
+
+        if (!proj.activeBlock) {
+          const btnLabel = proj.history.length === 0 ? "İlk Bloğu Çek" : "Sıradaki Bloğu Çek";
+          html +=
+            '<div class="card" style="text-align:center;padding:24px 16px;">' +
+              '<h2 class="card-title" style="font-size:1.12rem;">Örgüye Hazırsın</h2>' +
+              '<p class="card-desc">Başlangıç: <strong>' + (proj.stitches + 1) + ' zincir</strong> çek → 2. zincirden <strong>' + proj.stitches + ' Yarım Trabzan</strong> ör. Ardından bloğunu çek.</p>' +
+              (activeColorsCount < 2
+                ? '<div class="alert-box alert-amber">Başlamak için İp &amp; Teknik sekmesinden en az 2 aktif renk seçmelisin.</div>'
+                : '') +
+              '<button type="button" class="btn btn-primary btn-huge btn-block" id="drawFirstBtn" ' + (activeColorsCount < 2 ? 'disabled' : '') + '>' + btnLabel + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-block" id="goSetupBtn" style="margin-top:8px;">İp ve Teknikleri Düzenle</button>' +
+            '</div>' +
+            buildMiniHistoryHtml(proj);
+
+          container.innerHTML = html;
+          bindOrguCommonEvents(proj);
+          document.getElementById("drawFirstBtn").addEventListener("click", function () { drawNextBlock(false); });
+          document.getElementById("goSetupBtn").addEventListener("click", function () { switchTab("kurulum"); });
           return;
         }
 
-        const blk = state.activeBlock;
-        const tech = getTechById(blk.techId);
-        const textColor = getContrastText(blk.colorHex);
-        const isDone = blk.currentRow >= blk.targetRows;
-        const pct = Math.min(100, Math.round((blk.currentRow / blk.targetRows) * 100));
+        const ab = proj.activeBlock;
+        const tech = getTechById(ab.techId);
+        const isDone = ab.doneRows >= ab.targetRows;
+        const bannerBg = buildStripeBackground(ab.colorsUsed, ab.colorHex);
+        const textTone = isLightHex(ab.colorHex) ? "dark-text" : "light-text";
+        const colorNamesStr = (ab.colorsUsed && ab.colorsUsed.length > 1)
+          ? ab.colorsUsed.map(function (c) { return c.name; }).join(" → ")
+          : ab.colorName;
 
-        // 2 sıralık tekrarlı tekniklerde sıradaki sıranın tek/çift vurgusu
-        let repeatChipHtml = "";
-        let activeTurning = tech.turning;
-        let guideBodyHtml = '<p class="guide-text">' + escapeHtml(tech.guide) + '</p>';
-
-        if (tech.isTwoRow) {
-          const nextRowNum = blk.currentRow + 1;
-          const isOddRow = nextRowNum % 2 === 1;
-          if (!isDone) {
-            repeatChipHtml =
-              '<span class="guide-chip highlight">' +
-                'Sıradaki (' + nextRowNum + '. sıra): ' + (isOddRow ? '1. Sıra Tekrarı' : '2. Sıra Tekrarı') +
-              '</span>';
-            if (tech.turningRow1 && tech.turningRow2) {
-              activeTurning = isOddRow ? tech.turningRow1 : tech.turningRow2;
-            }
+        // Önceki blok Deniz Kabuğu veya Yosun ise 1. sırada sarı geçiş uyarısı göster
+        let prevTransitionWarning = "";
+        if (ab.doneRows === 0 && proj.history.length > 0) {
+          const prevBlock = proj.history[proj.history.length - 1];
+          if (prevBlock.techId === "shell" || prevBlock.techId === "moss") {
+            const prevTech = getTechById(prevBlock.techId);
+            prevTransitionWarning =
+              '<div class="alert-box alert-amber">' +
+                '<strong>1. Sıra Geçiş İpucu (' + escapeHtml(prevTech.name) + ' sonrası):</strong> ' +
+                escapeHtml(prevTech.transitionNote) +
+              '</div>';
           }
-          guideBodyHtml =
-            '<p class="guide-text" style="margin-bottom:6px;' + (!isDone && isOddRow ? 'font-weight:800;color:var(--accent-dark);' : '') + '">' +
-              escapeHtml(tech.row1) +
-            '</p>' +
-            '<p class="guide-text" style="margin-bottom:6px;' + (!isDone && !isOddRow ? 'font-weight:800;color:var(--accent-dark);' : '') + '">' +
-              escapeHtml(tech.row2) +
-            '</p>' +
-            (tech.note ? '<p class="guide-text" style="font-size:0.82rem;color:var(--text-muted);">Not: ' + escapeHtml(tech.note) + '</p>' : '');
         }
 
-        container.innerHTML =
-          summaryPillHtml +
-          '<div class="card active-card">' +
-            '<div class="yarn-banner" style="background-color:' + escapeHtml(blk.colorHex) + ';color:' + textColor + ';">' +
-              '<div>' +
-                '<div class="yarn-banner-meta">Blok #' + blk.blockNum + '</div>' +
-                '<div class="yarn-banner-name">' + escapeHtml(blk.colorName) + '</div>' +
+        // Blok nokta göstergeleri
+        let dotsHtml = '<div class="block-dots">';
+        for (let i = 0; i < ab.targetRows; i++) {
+          let cls = "block-dot";
+          if (i < ab.doneRows) cls += " done";
+          else if (i === ab.doneRows) cls += " current";
+          dotsHtml += '<span class="' + cls + '"></span>';
+        }
+        dotsHtml += '</div>';
+
+        // 2 sıralık tekrar vurgusu
+        const nextRowNum = ab.doneRows + 1;
+        const isOddNext = (nextRowNum % 2) === 1;
+        let howtoRowsHtml = "";
+        if (tech.isTwoRow) {
+          howtoRowsHtml =
+            '<div class="howto-row-box ' + (!isDone && isOddNext ? 'active-row' : '') + '">' + escapeHtml(tech.row1) + '</div>' +
+            '<div class="howto-row-box ' + (!isDone && !isOddNext ? 'active-row' : '') + '">' + escapeHtml(tech.row2) + '</div>';
+        } else {
+          howtoRowsHtml = '<div class="howto-row-box active-row">' + escapeHtml(tech.row1) + '</div>';
+        }
+
+        html +=
+          '<div class="active-block-card">' +
+            '<div class="color-banner ' + textTone + '" style="background:' + bannerBg + ';">' +
+              '<div class="banner-top-row">' +
+                '<span class="banner-badge">Blok #' + ab.blockNo + '</span>' +
+                '<span class="banner-badge">Kat: ' + escapeHtml(tech.multiple) + '</span>' +
               '</div>' +
-              '<span class="yarn-hex-tag" style="color:' + textColor + ';">' + blk.targetRows + ' Sıra</span>' +
+              '<h2 class="banner-stitch-name">' + escapeHtml(tech.name) + '</h2>' +
+              '<div class="banner-color-name">İp Rengi: ' + escapeHtml(colorNamesStr) + '</div>' +
             '</div>' +
-            '<div class="active-body">' +
-              '<div class="stitch-header">' +
-                '<h2 class="stitch-name-tr">' + escapeHtml(tech.nameTr) + '</h2>' +
-                '<span class="stitch-name-en">' + escapeHtml(tech.nameEn) + '</span>' +
+            '<div class="block-body">' +
+              prevTransitionWarning +
+              '<div class="row-counter-display">' +
+                '<span class="row-counter-main">' + ab.doneRows + ' / ' + ab.targetRows + '. Sıra</span>' +
+                '<span class="row-counter-sub">' + (isDone ? 'Blok Tamamlandı!' : (ab.targetRows - ab.doneRows) + ' sıra kaldı') + '</span>' +
               '</div>' +
-
-              '<div class="row-counter-box">' +
-                '<div class="row-counter-top">' +
-                  '<span class="row-counter-label">' + (isDone ? 'Blok Tamamlandı' : 'İlerleme') + '</span>' +
-                  '<span class="row-counter-value">' + blk.currentRow + ' / ' + blk.targetRows + '. Sıra</span>' +
-                '</div>' +
-                '<div class="progress-track">' +
-                  '<div class="progress-fill ' + (isDone ? 'done' : '') + '" style="width:' + pct + '%;"></div>' +
-                '</div>' +
-              '</div>' +
-
+              dotsHtml +
               (isDone
-                ? '<button type="button" class="btn btn-success btn-huge btn-block" id="completeBlockBtn">Bloğu Tamamla ve Sıradakini Çek</button>'
+                ? '<button type="button" class="btn btn-sage btn-huge btn-block" id="nextBlockBtn">Sıradaki Bloğu Çek</button>'
                 : '<button type="button" class="btn btn-primary btn-huge btn-block" id="addRowBtn">+1 Sıra Ördüm</button>') +
-
-              '<div class="btn-row">' +
-                '<button type="button" class="btn btn-secondary" id="undoRowBtn" ' + (blk.currentRow === 0 ? 'disabled' : '') + '>Geri Al (−1)</button>' +
-                (blk.currentRow === 0
-                  ? '<button type="button" class="btn btn-secondary" id="rerollBtn">Yeniden Çek</button>'
-                  : '') +
+              '<div class="secondary-actions">' +
+                '<button type="button" class="btn btn-soft" id="undoRowBtn" ' + (ab.doneRows <= 0 ? 'disabled' : '') + '>Geri Al</button>' +
+                '<button type="button" class="btn btn-soft" id="midColorBtn">İpim Bitti · Renk Değiştir</button>' +
               '</div>' +
-
-              '<div class="guide-box">' +
-                '<button type="button" class="guide-toggle" id="guideToggleBtn" aria-expanded="' + (state.guideOpen ? 'true' : 'false') + '">' +
+              '<div class="howto-wrap ' + (proj.howtoOpen ? 'open' : '') + '" id="howtoWrap">' +
+                '<button type="button" class="howto-toggle" id="howtoToggleBtn">' +
                   '<span>Nasıl Örülür?</span>' +
-                  '<span>' + (state.guideOpen ? '▲' : '▼') + '</span>' +
+                  '<span>' + (proj.howtoOpen ? 'Gizle ▲' : 'Göster ▼') + '</span>' +
                 '</button>' +
-                '<div class="guide-content ' + (state.guideOpen ? '' : 'collapsed') + '" id="guideContent">' +
-                  '<div class="golden-rule">Altın Kural: Dönüş zincirleri ilmek sayılmaz, her sırada doğrudan 1. ilmeğe bat.</div>' +
-                  '<div class="guide-meta-row">' +
-                    '<span class="guide-chip">Dönüş: ' + escapeHtml(activeTurning) + '</span>' +
-                    repeatChipHtml +
+                '<div class="howto-content">' +
+                  '<span class="howto-turn">Dönüş: ' + escapeHtml(tech.turn) + '</span>' +
+                  howtoRowsHtml +
+                  '<div class="transition-note-box">' +
+                    '<strong>Sonraki Bloğa Geçiş Notu:</strong>' +
+                    escapeHtml(tech.transitionNote) +
                   '</div>' +
-                  guideBodyHtml +
                 '</div>' +
               '</div>' +
             '</div>' +
-          '</div>';
+          '</div>' +
+          buildMiniHistoryHtml(proj);
 
-        const addRowBtn = document.getElementById("addRowBtn");
-        if (addRowBtn) {
-          addRowBtn.addEventListener("click", function () {
-            if (state.activeBlock && state.activeBlock.currentRow < state.activeBlock.targetRows) {
-              state.activeBlock.currentRow += 1;
-              saveState();
-              renderOrguTab();
-              renderGecmisTab();
-            }
+        container.innerHTML = html;
+        bindOrguCommonEvents(proj);
+
+        const addBtn = document.getElementById("addRowBtn");
+        if (addBtn) {
+          addBtn.addEventListener("click", function () {
+            ab.doneRows = Math.min(ab.targetRows, ab.doneRows + 1);
+            saveState();
+            renderOrguTab();
           });
         }
 
-        const completeBtn = document.getElementById("completeBlockBtn");
-        if (completeBtn) {
-          completeBtn.addEventListener("click", completeAndDrawNext);
-        }
-
-        document.getElementById("undoRowBtn").addEventListener("click", function () {
-          if (state.activeBlock && state.activeBlock.currentRow > 0) {
-            state.activeBlock.currentRow -= 1;
-            saveState();
-            renderOrguTab();
-            renderGecmisTab();
-          }
-        });
-
-        const rerollBtn = document.getElementById("rerollBtn");
-        if (rerollBtn) {
-          rerollBtn.addEventListener("click", function () {
+        const nextBtn = document.getElementById("nextBlockBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
             drawNextBlock(true);
           });
         }
 
-        document.getElementById("guideToggleBtn").addEventListener("click", function () {
-          state.guideOpen = !state.guideOpen;
+        const undoBtn = document.getElementById("undoRowBtn");
+        if (undoBtn) {
+          undoBtn.addEventListener("click", function () {
+            if (ab.doneRows > 0) {
+              ab.doneRows -= 1;
+              saveState();
+              renderOrguTab();
+            }
+          });
+        }
+
+        document.getElementById("midColorBtn").addEventListener("click", openMidColorModal);
+        document.getElementById("howtoToggleBtn").addEventListener("click", function () {
+          proj.howtoOpen = !proj.howtoOpen;
           saveState();
           renderOrguTab();
         });
       }
 
+      function bindOrguCommonEvents(proj) {
+        const compBtn = document.getElementById("markProjCompleteBtn");
+        if (compBtn) {
+          compBtn.addEventListener("click", function () {
+            proj.status = "completed";
+            saveState();
+            renderAll();
+            showToast("Tebrikler! Proje Tamamlandı olarak işaretlendi.");
+          });
+        }
+        const keepBtn = document.getElementById("keepKnittingBtn");
+        if (keepBtn) {
+          keepBtn.addEventListener("click", function () {
+            proj.targetDismissed = true;
+            saveState();
+            renderOrguTab();
+          });
+        }
+        const miniBtn = document.getElementById("miniHistoryBtn");
+        if (miniBtn) {
+          miniBtn.addEventListener("click", function () {
+            switchTab("gecmis");
+          });
+        }
+      }
+
       /* ======================================================================
-         EKRAN ÇİZİMİ: SEKME 2 (KURULUM)
+         EKRAN ÇİZİMİ: SEKME 2 (İP & TEKNİK)
          ====================================================================== */
       function renderKurulumTab() {
-        // 1. Renk Paleti
-        const activeCount = state.colors.filter(function (c) { return !c.depleted; }).length;
-        document.getElementById("colorWarning").style.display = activeCount < 2 ? "block" : "none";
+        const proj = getActiveProject();
 
-        const colorListEl = document.getElementById("colorList");
-        colorListEl.innerHTML = "";
-        state.colors.forEach(function (col) {
-          const row = document.createElement("div");
-          row.className = "color-item" + (col.depleted ? " depleted" : "");
-          row.innerHTML =
-            '<div class="color-left">' +
-              '<span class="color-swatch" style="background:' + escapeHtml(col.hex) + ';"></span>' +
-              '<div style="min-width:0;">' +
-                '<div class="color-name">' + escapeHtml(col.name) + '</div>' +
-                '<span class="color-status-tag">' + (col.depleted ? 'Bitti / Pasif' : 'Aktif') + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="color-actions">' +
-              '<button type="button" class="btn-mini toggle-dep-btn">' + (col.depleted ? 'Aktif Et' : 'Bitti') + '</button>' +
-              '<button type="button" class="btn-mini danger del-col-btn" aria-label="Rengi sil">Sil</button>' +
-            '</div>';
-
-          row.querySelector(".toggle-dep-btn").addEventListener("click", function () {
-            col.depleted = !col.depleted;
-            saveState();
-            renderAll();
-          });
-
-          row.querySelector(".del-col-btn").addEventListener("click", function () {
-            state.colors = state.colors.filter(function (c) { return c.id !== col.id; });
-            saveState();
-            renderAll();
-            showToast("Renk listeden kaldırıldı.");
-          });
-
-          colorListEl.appendChild(row);
-        });
-
-        // 2. Genişlik & 6n + 1 Hazır Seçenekler
-        const presetGrid = document.getElementById("presetGrid");
-        presetGrid.innerHTML = "";
-        PRESETS.forEach(function (p) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "preset-btn" + (state.stitches === p.stitches ? " selected" : "");
-          btn.innerHTML =
-            '<span class="preset-title">' + escapeHtml(p.label) + '</span>' +
-            '<span class="preset-sub">' + p.stitches + ' ilmek → ' + (p.stitches + 1) + ' zn</span>';
-          btn.addEventListener("click", function () {
-            state.stitches = p.stitches;
-            saveState();
-            renderAll();
-          });
-          presetGrid.appendChild(btn);
-        });
-
-        const customInput = document.getElementById("customStitchInput");
-        if (document.activeElement !== customInput) {
-          customInput.value = state.stitches;
+        const nameInp = document.getElementById("projectNameInput");
+        if (document.activeElement !== nameInp) {
+          nameInp.value = proj.name;
         }
-        document.getElementById("stitchCalcDisplay").innerHTML =
-          '<span>Aktif İlmek: <strong>' + state.stitches + '</strong></span>' +
-          '<span>Başlangıç Zinciri: <strong>' + (state.stitches + 1) + '</strong></span>';
 
-        // 3. Sıra Aralığı
-        document.getElementById("minRowVal").textContent = state.minRows;
-        document.getElementById("maxRowVal").textContent = state.maxRows;
+        const statusBtn = document.getElementById("toggleProjectStatusBtn");
+        const isComp = proj.status === "completed";
+        statusBtn.textContent = isComp ? "Tamamlandı (Devam Ettir)" : "Devam Ediyor (Tamamla)";
+        statusBtn.style.background = isComp ? "var(--accent-soft)" : "var(--sage-soft)";
+        statusBtn.style.color = isComp ? "var(--accent-dark)" : "var(--sage-dark)";
+        statusBtn.style.borderColor = isComp ? "#F0C6B8" : "#B7D2C6";
 
-        // 4. Teknik Havuzu
-        const techListEl = document.getElementById("techList");
-        techListEl.innerHTML = "";
-        TECHNIQUES.forEach(function (tech) {
-          const isEnabled = state.enabledTechs.indexOf(tech.id) !== -1;
-          const item = document.createElement("div");
-          item.className = "tech-item" + (isEnabled ? "" : " disabled");
-          item.innerHTML =
-            '<div class="tech-info">' +
-              '<div class="tech-title">' + escapeHtml(tech.nameTr) + ' <span style="font-weight:600;color:var(--text-muted);font-size:0.8rem;">(' + escapeHtml(tech.turning) + ')</span></div>' +
-              '<p class="tech-sub">' + escapeHtml(tech.guide) + '</p>' +
-            '</div>' +
-            '<label class="switch" aria-label="' + escapeHtml(tech.nameTr) + ' aç/kapa">' +
-              '<input type="checkbox" ' + (isEnabled ? 'checked' : '') + ' />' +
-              '<span class="slider"></span>' +
-            '</label>';
+        // Renk Paleti
+        const colorListEl = document.getElementById("colorList");
+        colorListEl.innerHTML = proj.colors.map(function (c) {
+          return (
+            '<div class="color-item ' + (c.active ? '' : 'passive') + '">' +
+              '<div class="color-item-left">' +
+                '<span class="color-swatch" style="background:' + escapeHtml(c.hex) + ';"></span>' +
+                '<span class="color-name">' + escapeHtml(c.name) + (c.active ? '' : ' (Pasif)') + '</span>' +
+              '</div>' +
+              '<div class="color-actions">' +
+                '<button type="button" class="btn-mini" data-toggle-color="' + c.id + '">' + (c.active ? 'Bitti Yap' : 'Aktif Et') + '</button>' +
+                '<button type="button" class="btn-mini btn-danger-soft" data-del-color="' + c.id + '" aria-label="Rengi sil">Sil</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
 
-          const checkbox = item.querySelector("input");
-          checkbox.addEventListener("change", function () {
-            if (!checkbox.checked) {
-              if (state.enabledTechs.length <= 2) {
-                checkbox.checked = true;
-                showToast("Kural motoru için en az 2 teknik açık kalmalıdır.");
+        colorListEl.querySelectorAll("[data-toggle-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-toggle-color");
+            const col = proj.colors.find(function (x) { return x.id === id; });
+            if (col) {
+              col.active = !col.active;
+              saveState();
+              renderAll();
+            }
+          });
+        });
+
+        colorListEl.querySelectorAll("[data-del-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-del-color");
+            if (proj.colors.length <= 2) {
+              showToast("Palette en az 2 renk kalmalıdır.");
+              return;
+            }
+            proj.colors = proj.colors.filter(function (x) { return x.id !== id; });
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Genişlik Presetleri
+        const widthEl = document.getElementById("widthPresets");
+        widthEl.innerHTML = WIDTH_PRESETS.map(function (w) {
+          const sel = proj.stitches === w.stitches ? "selected" : "";
+          return (
+            '<button type="button" class="preset-btn ' + sel + '" data-width="' + w.stitches + '">' +
+              '<span class="preset-label">' + w.label + '</span>' +
+              '<span class="preset-sub">' + w.stitches + ' ilmek (' + (w.stitches + 1) + ' zn)</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        widthEl.querySelectorAll("[data-width]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            proj.stitches = parseInt(btn.getAttribute("data-width"), 10);
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Hedef Boy Presetleri
+        const lenEl = document.getElementById("lengthPresets");
+        lenEl.innerHTML = LENGTH_PRESETS.map(function (l) {
+          const sel = proj.targetRows === l.rows ? "selected" : "";
+          return (
+            '<button type="button" class="preset-btn ' + sel + '" data-length="' + l.rows + '">' +
+              '<span class="preset-label">' + l.label + '</span>' +
+              '<span class="preset-sub">' + l.rows + ' sıra</span>' +
+            '</button>'
+          );
+        }).join("");
+
+        lenEl.querySelectorAll("[data-length]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            proj.targetRows = parseInt(btn.getAttribute("data-length"), 10);
+            proj.targetDismissed = false;
+            saveState();
+            renderAll();
+          });
+        });
+
+        const customTargetInp = document.getElementById("customTargetRows");
+        if (document.activeElement !== customTargetInp) customTargetInp.value = proj.targetRows;
+        const minInp = document.getElementById("minRowsInput");
+        if (document.activeElement !== minInp) minInp.value = proj.minRows;
+        const maxInp = document.getElementById("maxRowsInput");
+        if (document.activeElement !== maxInp) maxInp.value = proj.maxRows;
+
+        // 7 Çekirdek Teknik
+        const techEl = document.getElementById("techList");
+        techEl.innerHTML = TECHNIQUES.map(function (t) {
+          const checked = proj.enabledTechs.indexOf(t.id) !== -1;
+          return (
+            '<div class="tech-item ' + (checked ? '' : 'disabled-tech') + '">' +
+              '<div>' +
+                '<div class="tech-name">' + escapeHtml(t.name) + '</div>' +
+                '<div class="tech-meta">Kat: ' + escapeHtml(t.multiple) + ' · Dönüş: ' + escapeHtml(t.turn) + '</div>' +
+                '<div class="tech-short">' + escapeHtml(t.short) + '</div>' +
+              '</div>' +
+              '<label class="switch">' +
+                '<input type="checkbox" data-tech-toggle="' + t.id + '" ' + (checked ? 'checked' : '') + ' />' +
+                '<span class="slider"></span>' +
+              '</label>' +
+            '</div>'
+          );
+        }).join("");
+
+        techEl.querySelectorAll("[data-tech-toggle]").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            const id = inp.getAttribute("data-tech-toggle");
+            if (inp.checked) {
+              if (proj.enabledTechs.indexOf(id) === -1) proj.enabledTechs.push(id);
+            } else {
+              if (proj.enabledTechs.length <= 2) {
+                inp.checked = true;
+                showToast("En az 2 teknik açık kalmalıdır.");
                 return;
               }
-              state.enabledTechs = state.enabledTechs.filter(function (id) { return id !== tech.id; });
-            } else {
-              if (state.enabledTechs.indexOf(tech.id) === -1) {
-                state.enabledTechs.push(tech.id);
-              }
+              proj.enabledTechs = proj.enabledTechs.filter(function (x) { return x !== id; });
             }
+            syncStitchBag(proj);
             saveState();
-            renderKurulumTab();
+            renderAll();
           });
-
-          techListEl.appendChild(item);
         });
       }
 
       /* ======================================================================
-         EKRAN ÇİZİMİ: SEKME 3 (GEÇMİŞ & BATTANİYE ŞERİDİ)
+         EKRAN ÇİZİMİ: SEKME 3 (GEÇMİŞ)
          ====================================================================== */
       function renderGecmisTab() {
-        const completedRows = state.history.reduce(function (sum, b) { return sum + b.rows; }, 0);
-        const activeRows = state.activeBlock ? state.activeBlock.currentRow : 0;
+        const proj = getActiveProject();
+        const visualEl = document.getElementById("blanketVisual");
+        const listEl = document.getElementById("historyList");
+        const summaryEl = document.getElementById("historySummaryText");
 
-        document.getElementById("statBlocks").textContent = state.history.length;
-        document.getElementById("statRows").textContent = completedRows + activeRows;
-        document.getElementById("statStitches").textContent = state.stitches;
-
-        // Büyüyen Battaniye Şeridi
-        const previewEl = document.getElementById("blanketPreview");
-        previewEl.innerHTML = "";
-        if (state.history.length === 0 && !state.activeBlock) {
-          previewEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.88rem;">Henüz örülmüş blok yok. İlk bloğunu çektiğinde battaniye burada büyümeye başlar.</div>';
-        } else {
-          state.history.forEach(function (b) {
-            const stripe = document.createElement("div");
-            stripe.className = "blanket-stripe";
-            stripe.style.backgroundColor = b.colorHex;
-            stripe.style.color = getContrastText(b.colorHex);
-            stripe.style.height = Math.max(24, b.rows * 9) + "px";
-            stripe.innerHTML =
-              '<span>#' + b.blockNum + ' ' + escapeHtml(b.colorName) + '</span>' +
-              '<span>' + b.rows + ' sıra</span>';
-            previewEl.appendChild(stripe);
-          });
-
-          if (state.activeBlock) {
-            const ab = state.activeBlock;
-            const stripe = document.createElement("div");
-            stripe.className = "blanket-stripe in-progress";
-            stripe.style.backgroundColor = ab.colorHex;
-            stripe.style.color = getContrastText(ab.colorHex);
-            stripe.style.height = Math.max(26, ab.targetRows * 9) + "px";
-            stripe.innerHTML =
-              '<span>#' + ab.blockNum + ' ' + escapeHtml(ab.colorName) + ' (Aktif)</span>' +
-              '<span>' + ab.currentRow + '/' + ab.targetRows + ' sıra</span>';
-            previewEl.appendChild(stripe);
-          }
+        if (proj.history.length === 0) {
+          summaryEl.textContent = "Henüz tamamlanan blok yok. İlk bloğunu bitirdiğinde burada battaniye şeridin oluşacak.";
+          visualEl.innerHTML = '<div style="padding:18px;text-align:center;font-size:0.82rem;color:var(--text-muted);font-weight:700;">Şerit henüz boş</div>';
+          listEl.innerHTML = "";
+          return;
         }
 
-        // Tamamlanan Bloklar Listesi (En yeni üstte)
-        const historyEl = document.getElementById("historyList");
-        historyEl.innerHTML = "";
-        if (state.history.length === 0) {
-          historyEl.innerHTML = '<p style="margin:0;font-size:0.88rem;color:var(--text-muted);">Henüz tamamlanan blok bulunmuyor.</p>';
-        } else {
-          const reversed = state.history.slice().reverse();
-          reversed.forEach(function (b) {
-            const tech = getTechById(b.techId);
-            const item = document.createElement("div");
-            item.className = "history-item";
-            item.innerHTML =
-              '<div class="history-left">' +
-                '<span class="history-dot" style="background:' + escapeHtml(b.colorHex) + ';"></span>' +
-                '<div style="min-width:0;">' +
-                  '<div class="history-title">Blok #' + b.blockNum + ' · ' + escapeHtml(b.colorName) + '</div>' +
-                  '<div class="history-sub">' + escapeHtml(tech.nameTr) + '</div>' +
-                '</div>' +
+        const totalHistRows = proj.history.reduce(function (s, b) { return s + (b.rows || 0); }, 0);
+        summaryEl.textContent = "Toplam " + proj.history.length + " blok · " + totalHistRows + " tamamlanan sıra.";
+
+        visualEl.innerHTML = proj.history.map(function (b) {
+          const h = Math.max(10, Math.min(34, (b.rows || 2) * 5));
+          const bg = buildStripeBackground(b.colorsUsed, b.colorHex);
+          return '<div class="blanket-stripe" style="height:' + h + 'px;background:' + bg + ';" title="Blok #' + b.blockNo + '"></div>';
+        }).join("");
+
+        listEl.innerHTML = proj.history.slice().reverse().map(function (b) {
+          const bg = buildStripeBackground(b.colorsUsed, b.colorHex);
+          const colorText = (b.colorsUsed && b.colorsUsed.length > 1)
+            ? b.colorsUsed.map(function (c) { return c.name; }).join(" → ")
+            : b.colorName;
+          return (
+            '<div class="history-item">' +
+              '<div class="history-color-bar" style="background:' + bg + ';"></div>' +
+              '<div class="history-info">' +
+                '<div class="history-title">Blok #' + b.blockNo + ' · ' + escapeHtml(b.techName) + '</div>' +
+                '<div class="history-sub">' + escapeHtml(colorText) + '</div>' +
               '</div>' +
-              '<span class="history-rows">' + b.rows + ' sıra</span>';
-            historyEl.appendChild(item);
-          });
-        }
+              '<span class="history-rows-pill">' + b.rows + ' sıra</span>' +
+            '</div>'
+          );
+        }).join("");
       }
 
       function renderAll() {
+        renderProjectBar();
         renderOrguTab();
         renderKurulumTab();
         renderGecmisTab();
       }
 
-      /* ======================================================================
-         4 ADIMLI GÖRSEL KULLANIM REHBERİ MODALI
-         ====================================================================== */
-      function openHelpModal() {
-        document.getElementById("helpModal").classList.add("open");
+      function switchTab(tabName) {
+        activeTab = tabName;
+        document.querySelectorAll(".tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + tabName);
+        });
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
 
-      function closeHelpModal() {
-        document.getElementById("helpModal").classList.remove("open");
+      /* ======================================================================
+         MODALLAR: PROJELERİM, ORTA-BLOK RENK DEĞİŞİMİ, ONAY
+         ====================================================================== */
+      function openConfirmModal(opts) {
+        document.getElementById("confirmModalTitle").textContent = opts.title || "Onay";
+        document.getElementById("confirmModalText").textContent = opts.text || "";
+        const inp = document.getElementById("confirmModalInput");
+        if (opts.showInput) {
+          inp.style.display = "block";
+          inp.value = opts.inputValue || "";
+        } else {
+          inp.style.display = "none";
+        }
+        document.getElementById("confirmOkBtn").textContent = opts.okText || "Onayla";
+        confirmCallback = opts.onConfirm || null;
+        document.getElementById("confirmModal").classList.add("open");
+        if (opts.showInput) setTimeout(function () { inp.focus(); }, 60);
+      }
+
+      function closeConfirmModal() {
+        document.getElementById("confirmModal").classList.remove("open");
+        confirmCallback = null;
+      }
+
+      function renderProjectsModal() {
+        const listEl = document.getElementById("projectsListContainer");
+        listEl.innerHTML = appState.projects.map(function (p) {
+          const isCur = p.id === appState.activeProjectId;
+          const rows = getTotalCompletedRows(p);
+          return (
+            '<div class="project-list-item ' + (isCur ? 'current' : '') + '">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="font-size:0.9rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(p.name) + '</div>' +
+                '<div style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">' +
+                  (p.status === "completed" ? "Tamamlandı" : "Devam Ediyor") + ' · ' + rows + '/' + p.targetRows + ' sıra' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+                (!isCur ? '<button type="button" class="btn-mini" data-select-proj="' + p.id + '">Aç</button>' : '<span class="status-badge active">Aktif</span>') +
+                (appState.projects.length > 1 ? '<button type="button" class="btn-mini btn-danger-soft" data-del-proj="' + p.id + '">Sil</button>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        listEl.querySelectorAll("[data-select-proj]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            appState.activeProjectId = btn.getAttribute("data-select-proj");
+            saveState();
+            renderAll();
+            document.getElementById("projectsModal").classList.remove("open");
+            showToast("Proje değiştirildi.");
+          });
+        });
+
+        listEl.querySelectorAll("[data-del-proj]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const id = btn.getAttribute("data-del-proj");
+            const target = appState.projects.find(function (x) { return x.id === id; });
+            openConfirmModal({
+              title: "Projeyi Sil",
+              text: '"' + (target ? target.name : "") + '" projesini silmek istediğine emin misin?',
+              okText: "Evet, Sil",
+              onConfirm: function () {
+                appState.projects = appState.projects.filter(function (x) { return x.id !== id; });
+                if (appState.activeProjectId === id) {
+                  appState.activeProjectId = appState.projects[0].id;
+                }
+                saveState();
+                renderAll();
+                renderProjectsModal();
+                showToast("Proje silindi.");
+              }
+            });
+          });
+        });
+      }
+
+      function promptNewProject() {
+        document.getElementById("projectsModal").classList.remove("open");
+        openConfirmModal({
+          title: "Yeni Proje Başlat",
+          text: "Mevcut projen güvenle hafızada kalır. Yeni battaniyen için bir ad yaz:",
+          showInput: true,
+          inputValue: "Kaos Battaniyesi #" + (appState.projects.length + 1),
+          okText: "Oluştur ve Başla",
+          onConfirm: function (val) {
+            const name = (val || "").trim() || ("Kaos Battaniyesi #" + (appState.projects.length + 1));
+            const newProj = createDefaultProject(name);
+            appState.projects.unshift(newProj);
+            appState.activeProjectId = newProj.id;
+            saveState();
+            renderAll();
+            switchTab("kurulum");
+            showToast('"' + name + '" oluşturuldu.');
+          }
+        });
+      }
+
+      function openMidColorModal() {
+        const proj = getActiveProject();
+        if (!proj.activeBlock) return;
+        const currentId = proj.activeBlock.colorId;
+        const others = proj.colors.filter(function (c) { return c.active && c.id !== currentId; });
+        const grid = document.getElementById("midColorGrid");
+
+        if (others.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;font-size:0.84rem;color:var(--text-muted);">Paletinde başka aktif renk yok. İp &amp; Teknik sekmesinden yeni renk ekleyebilirsin.</div>';
+          document.getElementById("pickRandomMidColorBtn").disabled = true;
+        } else {
+          document.getElementById("pickRandomMidColorBtn").disabled = false;
+          grid.innerHTML = others.map(function (c) {
+            return (
+              '<button type="button" class="mid-color-option" data-mid-col="' + c.id + '">' +
+                '<span class="color-swatch" style="background:' + escapeHtml(c.hex) + ';"></span>' +
+                '<span>' + escapeHtml(c.name) + '</span>' +
+              '</button>'
+            );
+          }).join("");
+
+          grid.querySelectorAll("[data-mid-col]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              applyMidColorChange(btn.getAttribute("data-mid-col"));
+            });
+          });
+        }
+        document.getElementById("midColorModal").classList.add("open");
+      }
+
+      function applyMidColorChange(newColorId) {
+        const proj = getActiveProject();
+        if (!proj.activeBlock) return;
+        const newCol = proj.colors.find(function (c) { return c.id === newColorId; });
+        if (!newCol) return;
+
+        const markPassive = document.getElementById("markOldColorPassive").checked;
+        if (markPassive) {
+          const oldCol = proj.colors.find(function (c) { return c.id === proj.activeBlock.colorId; });
+          if (oldCol) oldCol.active = false;
+        }
+
+        proj.activeBlock.colorId = newCol.id;
+        proj.activeBlock.colorName = newCol.name;
+        proj.activeBlock.colorHex = newCol.hex;
+        if (!Array.isArray(proj.activeBlock.colorsUsed)) {
+          proj.activeBlock.colorsUsed = [];
+        }
+        proj.activeBlock.colorsUsed.push({ id: newCol.id, name: newCol.name, hex: newCol.hex });
+
+        saveState();
+        renderAll();
+        document.getElementById("midColorModal").classList.remove("open");
+        showToast("Renk " + newCol.name + " olarak güncellendi.");
+      }
+
+      /* ======================================================================
+         EKRAN AÇIK TUTMA (SCREEN WAKE LOCK API)
+         ====================================================================== */
+      async function requestWakeLock() {
+        const btn = document.getElementById("wakeLockBtn");
+        if (!("wakeLock" in navigator)) {
+          showToast("Bu tarayıcı Ekran Açık özelliğini desteklemiyor.");
+          return;
+        }
         try {
-          localStorage.setItem(GUIDE_SEEN_KEY, "1");
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockWanted = true;
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          wakeLockSentinel.addEventListener("release", function () {
+            if (!wakeLockWanted) {
+              btn.classList.remove("active");
+              btn.setAttribute("aria-pressed", "false");
+            }
+          });
+          showToast("Ekran açık tutuluyor.");
         } catch (err) {
-          // Yerel depolama kapalıysa sessizce geç
+          showToast("Ekran açık tutulamadı.");
         }
       }
 
-      document.getElementById("openHelpBtn").addEventListener("click", openHelpModal);
-      document.getElementById("closeHelpXBtn").addEventListener("click", closeHelpModal);
-      document.getElementById("closeHelpStartBtn").addEventListener("click", closeHelpModal);
-      document.getElementById("helpModal").addEventListener("click", function (e) {
-        if (e.target === this) {
-          closeHelpModal();
+      async function releaseWakeLock() {
+        wakeLockWanted = false;
+        const btn = document.getElementById("wakeLockBtn");
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+        if (wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (e) {}
+          wakeLockSentinel = null;
+        }
+        showToast("Ekran açık tutma kapatıldı.");
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && wakeLockWanted) {
+          requestWakeLock();
         }
       });
 
       /* ======================================================================
-         SEKME GEÇİŞİ & OLAY DİNLEYİCİLERİ
+         OLAY DİNLEYİCİLERİ (EVENT LISTENERS)
          ====================================================================== */
-      function switchTab(tabName) {
-        activeTab = tabName;
-        document.querySelectorAll(".tab-panel").forEach(function (panel) {
-          panel.classList.toggle("active", panel.id === "tab-" + tabName);
-        });
-        document.querySelectorAll(".nav-btn").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
       document.querySelectorAll(".nav-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           switchTab(btn.getAttribute("data-tab"));
         });
       });
 
-      // Yeni Renk Ekleme
-      document.getElementById("addColorBtn").addEventListener("click", function () {
-        const nameInput = document.getElementById("newColorName");
-        const hexInput = document.getElementById("newColorHex");
-        const name = nameInput.value.trim();
-        if (!name) {
-          showToast("Lütfen renk için kısa bir ad yaz.");
-          nameInput.focus();
-          return;
+      document.getElementById("wakeLockBtn").addEventListener("click", function () {
+        if (wakeLockWanted) releaseWakeLock();
+        else requestWakeLock();
+      });
+
+      document.getElementById("openHelpBtn").addEventListener("click", function () {
+        document.getElementById("helpModal").classList.add("open");
+      });
+
+      function closeHelp() {
+        document.getElementById("helpModal").classList.remove("open");
+        try { localStorage.setItem(HELP_SEEN_KEY, "1"); } catch (e) {}
+      }
+      document.getElementById("closeHelpBtn").addEventListener("click", closeHelp);
+      document.getElementById("gotItHelpBtn").addEventListener("click", closeHelp);
+
+      document.getElementById("openProjectsBtn").addEventListener("click", function () {
+        renderProjectsModal();
+        document.getElementById("projectsModal").classList.add("open");
+      });
+      document.getElementById("closeProjectsBtn").addEventListener("click", function () {
+        document.getElementById("projectsModal").classList.remove("open");
+      });
+      document.getElementById("quickNewProjectBtn").addEventListener("click", promptNewProject);
+      document.getElementById("newProjectFromModalBtn").addEventListener("click", promptNewProject);
+
+      document.getElementById("closeMidColorBtn").addEventListener("click", function () {
+        document.getElementById("midColorModal").classList.remove("open");
+      });
+      document.getElementById("pickRandomMidColorBtn").addEventListener("click", function () {
+        const proj = getActiveProject();
+        if (!proj.activeBlock) return;
+        const others = proj.colors.filter(function (c) { return c.active && c.id !== proj.activeBlock.colorId; });
+        if (others.length === 0) return;
+        const pick = others[Math.floor(Math.random() * others.length)];
+        applyMidColorChange(pick.id);
+      });
+
+      document.getElementById("closeConfirmBtn").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirmOkBtn").addEventListener("click", function () {
+        const val = document.getElementById("confirmModalInput").value;
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb(val);
+      });
+
+      // Kurulum (İp & Teknik) alanları
+      document.getElementById("projectNameInput").addEventListener("change", function (e) {
+        const proj = getActiveProject();
+        const val = e.target.value.trim();
+        if (val) {
+          proj.name = val;
+          saveState();
+          renderProjectBar();
+        } else {
+          e.target.value = proj.name;
         }
-        state.colors.push({
+      });
+
+      document.getElementById("toggleProjectStatusBtn").addEventListener("click", function () {
+        const proj = getActiveProject();
+        proj.status = proj.status === "completed" ? "active" : "completed";
+        saveState();
+        renderAll();
+        showToast(proj.status === "completed" ? "Proje Tamamlandı olarak işaretlendi." : "Proje tekrar Devam Ediyor durumuna alındı.");
+      });
+
+      document.getElementById("addColorBtn").addEventListener("click", function () {
+        const proj = getActiveProject();
+        const nameInp = document.getElementById("newColorName");
+        const hexInp = document.getElementById("newColorHex");
+        const name = nameInp.value.trim() || ("İp #" + (proj.colors.length + 1));
+        proj.colors.push({
           id: "c_" + Date.now(),
           name: name,
-          hex: hexInput.value,
-          depleted: false
+          hex: hexInp.value || "#8C5A4B",
+          active: true
         });
-        nameInput.value = "";
+        nameInp.value = "";
         saveState();
         renderAll();
-        showToast(name + " palete eklendi.");
+        showToast('"' + name + '" palete eklendi.');
       });
 
-      // Özel İlmek Sayısı (6n + 1 Yuvarlama)
-      document.getElementById("customStitchInput").addEventListener("change", function (e) {
-        const snapped = snapToSixNPlusOne(e.target.value);
-        state.stitches = snapped;
-        e.target.value = snapped;
+      document.getElementById("customTargetRows").addEventListener("change", function (e) {
+        const proj = getActiveProject();
+        const val = Math.max(10, Math.min(1000, parseInt(e.target.value, 10) || 120));
+        proj.targetRows = val;
+        proj.targetDismissed = false;
         saveState();
         renderAll();
-        showToast("İlmek sayısı 6n+1 kuralına göre " + snapped + " olarak ayarlandı.");
       });
 
-      // Sıra Aralığı Stepper'ları
-      document.getElementById("minRowDec").addEventListener("click", function () {
-        if (state.minRows > 1) {
-          state.minRows -= 1;
-          saveState();
-          renderKurulumTab();
-        }
-      });
-      document.getElementById("minRowInc").addEventListener("click", function () {
-        if (state.minRows < state.maxRows) {
-          state.minRows += 1;
-          saveState();
-          renderKurulumTab();
-        } else {
-          showToast("En az sıra, en çok sıradan büyük olamaz.");
-        }
-      });
-      document.getElementById("maxRowDec").addEventListener("click", function () {
-        if (state.maxRows > state.minRows) {
-          state.maxRows -= 1;
-          saveState();
-          renderKurulumTab();
-        } else {
-          showToast("En çok sıra, en az sıradan küçük olamaz.");
-        }
-      });
-      document.getElementById("maxRowInc").addEventListener("click", function () {
-        if (state.maxRows < 10) {
-          state.maxRows += 1;
-          saveState();
-          renderKurulumTab();
-        }
+      document.getElementById("minRowsInput").addEventListener("change", function (e) {
+        const proj = getActiveProject();
+        const val = Math.max(1, Math.min(15, parseInt(e.target.value, 10) || 2));
+        proj.minRows = val;
+        if (proj.maxRows < val) proj.maxRows = val;
+        saveState();
+        renderKurulumTab();
       });
 
-      // UTF-8 Güvenli Base64 Yedekleme & Geri Yükleme
-      function encodeBackup(obj) {
-        const json = JSON.stringify(obj);
-        const bytes = new TextEncoder().encode(json);
-        let binary = "";
-        bytes.forEach(function (b) { binary += String.fromCharCode(b); });
-        return btoa(binary);
-      }
+      document.getElementById("maxRowsInput").addEventListener("change", function (e) {
+        const proj = getActiveProject();
+        const val = Math.max(proj.minRows, Math.min(20, parseInt(e.target.value, 10) || 5));
+        proj.maxRows = val;
+        saveState();
+        renderKurulumTab();
+      });
 
-      function decodeBackup(code) {
-        const binary = atob(code.trim());
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        const json = new TextDecoder().decode(bytes);
-        return JSON.parse(json);
-      }
-
+      // Yedekleme & Geri Yükleme
       document.getElementById("copyBackupBtn").addEventListener("click", function () {
         try {
-          const code = encodeBackup(state);
-          const out = document.getElementById("backupOutput");
-          out.style.display = "block";
-          out.value = code;
-          out.focus();
-          out.select();
-          out.setSelectionRange(0, code.length);
-          let copied = false;
-          try {
-            copied = document.execCommand("copy");
-          } catch (e) {
-            copied = false;
-          }
-          showToast(copied ? "Yedek kodu panoya kopyalandı." : "Yedek kodu aşağıda hazır, seçip kopyalayabilirsin.");
+          const jsonStr = JSON.stringify(appState);
+          const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+          const ta = document.getElementById("backupInput");
+          ta.value = encoded;
+          ta.select();
+          ta.setSelectionRange(0, encoded.length);
+          document.execCommand("copy");
+          showToast("Yedek kodu kopyalandı! Kendine mesaj olarak saklayabilirsin.");
         } catch (err) {
           showToast("Yedek kodu oluşturulamadı.");
         }
       });
 
       document.getElementById("restoreBackupBtn").addEventListener("click", function () {
-        const raw = document.getElementById("restoreInput").value.trim();
+        const raw = document.getElementById("backupInput").value.trim();
         if (!raw) {
-          showToast("Önce yedek kodunu yapıştır.");
+          showToast("Önce yedek kodunu kutuya yapıştır.");
           return;
         }
         try {
-          const parsed = decodeBackup(raw);
-          if (!parsed || !Array.isArray(parsed.colors) || !Array.isArray(parsed.enabledTechs)) {
-            throw new Error("Geçersiz yapı");
+          const decoded = decodeURIComponent(escape(atob(raw)));
+          const parsed = JSON.parse(decoded);
+          if (!parsed || !Array.isArray(parsed.projects) || parsed.projects.length === 0) {
+            throw new Error("Geçersiz veri");
           }
-          state = Object.assign(createDefaultState(), parsed);
+          appState = parsed;
           saveState();
-          document.getElementById("restoreInput").value = "";
           renderAll();
-          showToast("Yedek başarıyla geri yüklendi.");
-          switchTab("orgu");
+          document.getElementById("backupInput").value = "";
+          showToast("Yedek başarıyla geri yüklendi!");
         } catch (err) {
           showToast("Yedek kodu geçersiz veya eksik.");
         }
       });
 
-      // Sıfırlama Modalı
-      document.getElementById("resetAppBtn").addEventListener("click", function () {
-        openConfirmModal(
-          "Yeni Battaniye Başlat",
-          "Mevcut aktif blok, tamamlanan geçmiş ve ayarlar sıfırlanıp varsayılan kurulum yüklenecek. Emin misin?",
-          function () {
-            state = createDefaultState();
-            saveState();
-            renderAll();
-            showToast("Uygulama sıfırlandı.");
-            switchTab("orgu");
+      // İlk açılış
+      window.addEventListener("load", function () {
+        renderAll();
+        try {
+          if (!localStorage.getItem(HELP_SEEN_KEY)) {
+            document.getElementById("helpModal").classList.add("open");
           }
-        );
+        } catch (e) {}
       });
-
-      document.getElementById("modalCancelBtn").addEventListener("click", closeConfirmModal);
-      document.getElementById("modalConfirmBtn").addEventListener("click", function () {
-        const cb = modalCallback;
-        closeConfirmModal();
-        if (cb) cb();
-      });
-
-      // İlk Çizim
-      renderAll();
-
-      // İlk ziyarette kullanım rehberini bir kez otomatik aç
-      try {
-        if (!localStorage.getItem(GUIDE_SEEN_KEY)) {
-          openHelpModal();
-        }
-      } catch (err) {
-        // Yerel depolama erişilemiyorsa otomatik açma
-      }
     })();
   </script>
 </body>
